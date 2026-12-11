@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internships Frontend — Interactive Architecture Documentation</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #008bdc;
+      --primary-dark: #006aa8;
+      --primary-soft: #e0f2fe;
+      --accent: #0ea5e9;
+      --navy: #1e366b;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-count {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 12px;
+      color: #94a3b8;
+      padding: 12px 10px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Main content */
+    .main {
+      padding: 24px 32px 48px;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .topbar p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .global-search {
+      width: min(380px, 100%);
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--surface);
+      outline: none;
+    }
+
+    .global-search:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 139, 220, 0.15);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-public { background: var(--green-soft); color: var(--green); }
+    .badge-guard { background: var(--amber-soft); color: var(--amber); }
+    .badge-shared { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-feature { background: var(--purple-soft); color: var(--purple); }
+
+    code, .mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    /* Interactive items */
+    .route-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    }
+
+    .item-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 139, 220, 0.12);
+    }
+
+    .item-card.selected {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .file-row {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-row:hover { border-color: var(--primary); }
+    .file-row.selected { border-color: var(--primary); background: #f0f9ff; }
+
+    .inspector {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .inspector-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inspector-section h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rel-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .rel-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Component tree */
+    .tree-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .btn-sm:hover { background: var(--surface-alt); border-color: var(--primary); }
+
+    .tree ul {
+      list-style: none;
+      margin: 4px 0 4px 20px;
+      padding-left: 12px;
+      border-left: 1px dashed #cbd5e1;
+    }
+
+    .tree > ul { margin-left: 0; padding-left: 0; border-left: none; }
+
+    .tree-node {
+      margin: 4px 0;
+    }
+
+    .tree-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .tree-row:hover {
+      background: #f1f5f9;
+    }
+
+    .tree-row.selected {
+      background: #e0f2fe;
+      border-color: var(--primary);
+    }
+
+    .toggle-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tree-children.collapsed {
+      display: none;
+    }
+
+    /* Data Flow Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stage-box {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .stage-box.selected {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .stage-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    /* Color swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .swatch-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+    }
+
+    .swatch-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; }
+      .split-layout { grid-template-columns: 1fr; }
+      .main { padding: 18px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Internships Architecture</h1>
+        <p>Interactive Frontend Atlas</p>
+      </div>
+      <nav class="nav-list" aria-label="Architecture sections">
+        <button class="nav-btn active" data-section="overview">
+          <span>Overview Dashboard</span>
+          <span class="nav-count">6</span>
+        </button>
+        <button class="nav-btn" data-section="sitemap">
+          <span>Interactive Sitemap</span>
+          <span class="nav-count">12</span>
+        </button>
+        <button class="nav-btn" data-section="files">
+          <span>Folder &amp; File Explorer</span>
+          <span class="nav-count" id="file-total-badge">0</span>
+        </button>
+        <button class="nav-btn" data-section="components">
+          <span>Component Trees</span>
+          <span class="nav-count">Tree</span>
+        </button>
+        <button class="nav-btn" data-section="dataflow">
+          <span>Data Flow &amp; API</span>
+          <span class="nav-count">7</span>
+        </button>
+        <button class="nav-btn" data-section="routing">
+          <span>Routing &amp; Providers</span>
+          <span class="nav-count">6</span>
+        </button>
+        <button class="nav-btn" data-section="styling">
+          <span>Styling &amp; Tokens</span>
+          <span class="nav-count">CSS</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div><strong>Stack:</strong> React 18 · TS 5.3 · Vite 5 · Mantine 7 · Mongez</div>
+        <div style="margin-top:6px;">Self-contained viewer generated from live source files.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 id="section-title">Overview Dashboard</h2>
+          <p id="section-subtitle">System summary, modernization upgrades, and module inventory</p>
+        </div>
+        <input
+          id="global-search"
+          class="global-search"
+          type="search"
+          placeholder="Search files, components, routes, endpoints..."
+          aria-label="Global architecture search"
+        />
+      </div>
+
+      <!-- OVERVIEW -->
+      <section id="section-overview" class="section active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Application Routes</div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-sub">10 public · 2 reverse-guarded</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Lazy Modules</div>
+            <div class="kpi-value">6</div>
+            <div class="kpi-sub">home, InternShips, Courses, Jobs, Login, Register</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Centralized Services</div>
+            <div class="kpi-value">7</div>
+            <div class="kpi-sub">Zero raw fetch() in UI components</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">API Endpoints</div>
+            <div class="kpi-value">19</div>
+            <div class="kpi-sub">Single base URL via APP_API_URL</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Shared UI Kits</div>
+            <div class="kpi-value">5</div>
+            <div class="kpi-sub">OpportunityFilter, CompaniesMarquee, StateFeedback, GoogleButton, Toast</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Key Architectural Upgrades</h3>
+            <table>
+              <thead>
+                <tr><th>Area</th><th>Modernized Implementation</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Centralized API</strong></td>
+                  <td><code>src/shared/api/config.ts</code>, <code>endpoints.ts</code>, and <code>http-client.ts</code> replaced 18 scattered <code>fetch("http://localhost:3000/...")</code> calls with TTL caching &amp; in-flight deduplication.</td>
+                </tr>
+                <tr>
+                  <td><strong>Auth &amp; State</strong></td>
+                  <td><code>authAtom</code> + <code>useAuth()</code> in <code>account/atoms/auth-atom.ts</code> replaced unsafe <code>localStorage.length</code> checks and fixed login credential parsing.</td>
+                </tr>
+                <tr>
+                  <td><strong>Routing &amp; SPA</strong></td>
+                  <td><code>lazyPage()</code> adds per-page <code>React.lazy</code> code splitting; <code>Header</code>, <code>Search</code>, <code>Footer</code>, cards, and 404 use SPA <code>&lt;Link&gt;</code> &amp; <code>navigateTo()</code> without nested anchors.</td>
+                </tr>
+                <tr>
+                  <td><strong>UX &amp; Feedback</strong></td>
+                  <td><code>StateFeedback</code> adds skeletons, retryable error alerts, and empty states across all list &amp; detail pages; accessible labels and focus rings added globally.</td>
+                </tr>
+                <tr>
+                  <td><strong>DRY Components</strong></td>
+                  <td>Consolidated <code>OpportunityFilter</code>, <code>CompaniesMarquee</code>, and <code>GoogleButton</code>; removed 12 dead template folders/files.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3>Feature Modules &amp; Responsibilities</h3>
+            <table>
+              <thead>
+                <tr><th>Module</th><th>Entry Routes</th><th>Primary Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>home</code></td>
+                  <td><code>/</code>, <code>/404</code></td>
+                  <td>Landing showcase: trending banners, latest internships/jobs/courses carousels, partner companies, stats, CTA, and 404 fallback.</td>
+                </tr>
+                <tr>
+                  <td><code>InternShips</code></td>
+                  <td><code>/internships</code>, <code>/internships/:id</code></td>
+                  <td>Filterable internships directory and detail application flow.</td>
+                </tr>
+                <tr>
+                  <td><code>Jobs</code></td>
+                  <td><code>/jobs</code>, <code>/jobs/:id</code></td>
+                  <td>Filterable fresher jobs directory and detailed job/probation view.</td>
+                </tr>
+                <tr>
+                  <td><code>Courses</code></td>
+                  <td><code>/courses</code>, <code>/courses/:id</code>, <code>/big-courses</code>, <code>/big-courses/:id</code></td>
+                  <td>Certification courses catalog, category accordions, placement guarantee courses, syllabus &amp; inline signup.</td>
+                </tr>
+                <tr>
+                  <td><code>Login</code> &amp; <code>Register</code></td>
+                  <td><code>/login</code>, <code>/register</code></td>
+                  <td>Reverse-guarded authentication pages backed by <code>register-services.ts</code> and <code>authAtom</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>account</code></td>
+                  <td>Shared Auth Layer</td>
+                  <td><code>authAtom</code>, <code>useAuth()</code>, <code>User</code> class, <code>Guardian</code>/<code>ReverseGuardian</code>, and auth API methods.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SITEMAP -->
+      <section id="section-sitemap" class="section">
+        <div class="pill-row">
+          <button class="filter-pill active" data-route-filter="all">All Routes (12)</button>
+          <button class="filter-pill" data-route-filter="public">Public (10)</button>
+          <button class="filter-pill" data-route-filter="reverse-guarded">Reverse-Guarded (2)</button>
+        </div>
+        <div class="split-layout">
+          <div class="route-grid" id="route-grid"></div>
+          <div class="inspector" id="route-inspector">
+            <h3>Select a route</h3>
+            <p style="color:var(--text-muted); font-size:14px;">Click any route card on the left to inspect its module, component path, layout, guard, data sources, and connected routes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FILE EXPLORER -->
+      <section id="section-files" class="section">
+        <div class="pill-row" id="file-category-pills">
+          <button class="filter-pill active" data-file-cat="all">All</button>
+          <button class="filter-pill" data-file-cat="entry">Entry &amp; Config</button>
+          <button class="filter-pill" data-file-cat="api">Centralized API</button>
+          <button class="filter-pill" data-file-cat="state">Hooks &amp; State</button>
+          <button class="filter-pill" data-file-cat="service">Services</button>
+          <button class="filter-pill" data-file-cat="shared-ui">Shared UI &amp; Layout</button>
+          <button class="filter-pill" data-file-cat="page">Pages &amp; Feature UI</button>
+          <button class="filter-pill" data-file-cat="style">Styling &amp; Tokens</button>
+        </div>
+        <div class="split-layout">
+          <div class="file-list" id="file-list"></div>
+          <div class="inspector" id="file-inspector">
+            <h3>Select a file</h3>
+            <p style="color:var(--text-muted); font-size:14px;">Click any file to inspect its role, dependencies, dependents, and pages that use it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPONENT TREES -->
+      <section id="section-components" class="section">
+        <div class="tree-controls">
+          <button class="btn-sm" id="btn-expand-all">Expand All</button>
+          <button class="btn-sm" id="btn-collapse-all">Collapse All</button>
+        </div>
+        <div class="split-layout">
+          <div class="card tree" id="component-tree"></div>
+          <div class="inspector" id="component-inspector">
+            <h3>Select a component node</h3>
+            <p style="color:var(--text-muted); font-size:14px;">Click any node in the tree to view its source file, scope, data dependencies, and children.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA FLOW -->
+      <section id="section-dataflow" class="section">
+        <div class="pipeline" id="dataflow-pipeline"></div>
+        <div class="card" id="dataflow-stage-detail" style="margin-bottom:20px;"></div>
+        <div class="card">
+          <h3>Page &amp; Component Data Source Matrix</h3>
+          <table>
+            <thead>
+              <tr><th>Consumer</th><th>Hook / Atom</th><th>Service Function</th><th>Endpoint</th></tr>
+            </thead>
+            <tbody id="data-matrix-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ROUTING & PROVIDERS -->
+      <section id="section-routing" class="section">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Bootstrap &amp; Provider Initialization Order</h3>
+            <ol style="padding-left:18px; margin:0; display:flex; flex-direction:column; gap:10px; font-size:14px;">
+              <li><code>src/main.tsx</code> imports <code>src/shared/apps-list.ts</code> and <code>src/shared/config.ts</code>, then calls <code>startApplication()</code>.</li>
+              <li><code>src/shared/config.ts</code> loads <code>definitions.d.ts</code> and <code>initial-config.ts</code> (configures AES encryption &amp; cache driver) before setting Helmet, Localization, and Router configurations.</li>
+              <li><code>src/shared/router-configurations.ts</code> configures lazy loaders for <code>front-office-provider.ts</code>, module <code>provider.ts</code> files, <code>ProgressBar</code>, and <code>App/index.tsx</code>.</li>
+              <li><code>src/apps/front-office/App/index.tsx</code> mounts providers in strict order: <code>MantineProvider</code> &rarr; <code>ModalsProvider</code> &rarr; <code>Notifications</code> &rarr; <code>{children}</code>.</li>
+              <li><code>src/apps/front-office/utils/router.tsx</code> wraps routes in <code>BaseLayout</code> + optional middleware (<code>Guardian</code> / <code>ReverseGuardian</code>) and per-page <code>lazyPage()</code> Suspense chunks.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Route Helpers &amp; Middleware</h3>
+            <table>
+              <thead>
+                <tr><th>Helper / Guard</th><th>Behavior</th><th>Modules Using It</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>publicRoutes(routes)</code></td>
+                  <td>Wraps routes in <code>BaseLayout</code> with no auth guard.</td>
+                  <td><code>home</code>, <code>InternShips</code>, <code>Jobs</code>, <code>Courses</code></td>
+                </tr>
+                <tr>
+                  <td><code>reverseGuardedRoutes(routes)</code></td>
+                  <td>Attaches <code>ReverseGuardian</code>; redirects authenticated users to <code>/</code>.</td>
+                  <td><code>Login</code>, <code>Register</code></td>
+                </tr>
+                <tr>
+                  <td><code>guardedRoutes(routes)</code></td>
+                  <td>Attaches <code>Guardian</code>; redirects unauthenticated users to <code>/login</code>.</td>
+                  <td>Available for future protected routes</td>
+                </tr>
+                <tr>
+                  <td><code>lazyPage(loader)</code></td>
+                  <td>Creates per-route <code>React.lazy</code> chunk with <code>ProgressBar</code> fallback.</td>
+                  <td>All 6 active module <code>routes.ts</code> files</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- STYLING -->
+      <section id="section-styling" class="section">
+        <div class="card">
+          <h3>Global Design Tokens (<code>src/apps/front-office/design-system/styles/tokens.css</code>)</h3>
+          <div class="swatch-grid" id="swatch-grid"></div>
+        </div>
+        <div class="card">
+          <h3>Styling Navigation Guide ("Where do I edit X?")</h3>
+          <table>
+            <thead>
+              <tr><th>Visual Element</th><th>CSS / Style File(s)</th><th>Notes</th></tr>
+            </thead>
+            <tbody id="styling-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const ROUTES = [
+      {
+        path: "/",
+        component: "HomePage",
+        file: "src/apps/front-office/home/pages/HomePage/HomePage.tsx",
+        module: "home",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /trending", "GET /internships", "GET /jobs", "GET /courses", "GET /bigCourses", "GET /categories"],
+        linksTo: ["/internships", "/internships/:id", "/jobs", "/jobs/:id", "/courses", "/courses/:id", "/big-courses/:id", "/register"],
+        description: "Primary landing page assembling hero headline, trending banner carousel, category-filtered internship & job carousels, certification & placement courses, partner companies marquee, stats, and register CTA."
+      },
+      {
+        path: "/internships",
+        component: "InternShips",
+        file: "src/apps/front-office/InternShips/InternshipsPage/InternShips.tsx",
+        module: "InternShips",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /internships?...", "GET /framework", "GET /categories"],
+        linksTo: ["/internships/:id"],
+        description: "Filterable internships directory using shared OpportunityFilter sidebar, skeleton loading, empty state, and error retry."
+      },
+      {
+        path: "/internships/:id",
+        component: "TheIntern",
+        file: "src/apps/front-office/InternShips/TheInternPage/TheIntern.tsx",
+        module: "InternShips",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /internships/:id"],
+        linksTo: ["/register"],
+        description: "Detailed internship page showing stipend, duration, skills, eligibility, and Apply button checked against useAuth().isAuthenticated."
+      },
+      {
+        path: "/jobs",
+        component: "JobsPage",
+        file: "src/apps/front-office/Jobs/JobsPage/Jobs.tsx",
+        module: "Jobs",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /jobs?...", "GET /framework", "GET /categories"],
+        linksTo: ["/jobs/:id"],
+        description: "Filterable fresher jobs directory sharing OpportunityFilter and StateFeedback components."
+      },
+      {
+        path: "/jobs/:id",
+        component: "TheJobPage",
+        file: "src/apps/front-office/Jobs/TheJobPage/TheJobPage.tsx",
+        module: "Jobs",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /jobs/:id"],
+        linksTo: ["/register"],
+        description: "Detailed fresher job view with probation/post-probation salary, required skills, and authenticated Apply handler."
+      },
+      {
+        path: "/courses",
+        component: "CoursesPage",
+        file: "src/apps/front-office/Courses/CoursesPage/CoursesPage.tsx",
+        module: "Courses",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /courses", "GET /bigCourses"],
+        linksTo: ["/courses/:id", "/big-courses/:id"],
+        description: "Training hub featuring TopCompanies marquee, live countdown timer, categorized course accordions, placement guarantee tracks, and learner metrics."
+      },
+      {
+        path: "/courses/:id",
+        component: "CoursePage",
+        file: "src/apps/front-office/Courses/CoursePage/CoursePage.tsx",
+        module: "Courses",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /courses/:id", "POST /users (guest signup)"],
+        linksTo: ["/login"],
+        description: "Individual certification course page showing highlights, syllabus flow, student reviews, and conditional Enroll button or inline registration form."
+      },
+      {
+        path: "/big-courses",
+        component: "LestBigCourses",
+        file: "src/apps/front-office/design-system/layouts/sectionBigCourses/LestBigCourses.tsx",
+        module: "Courses",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /bigCourses"],
+        linksTo: ["/big-courses/:id"],
+        description: "Placement Guarantee courses overview carousel route."
+      },
+      {
+        path: "/big-courses/:id",
+        component: "BigCoursesPage",
+        file: "src/apps/front-office/Courses/BigCoursesPage/BigCoursesPage.tsx",
+        module: "Courses",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: ["GET /bigCourses/:id"],
+        linksTo: ["/register"],
+        description: "Detailed Placement Guarantee track page with stipend info, CompaniesMarquee, career outcomes, FAQs accordion, and Apply CTA."
+      },
+      {
+        path: "/login",
+        component: "Login",
+        file: "src/apps/front-office/Login/component/Login.tsx",
+        module: "Login",
+        guard: "reverse-guarded",
+        layout: "BaseLayout",
+        apis: ["GET /users?email=...&password=..."],
+        linksTo: ["/", "/register"],
+        description: "Guest-only login page using @mongez/react-form and useAuth().loginSession() to update reactive user state."
+      },
+      {
+        path: "/register",
+        component: "Register",
+        file: "src/apps/front-office/Register/component/Register.tsx",
+        module: "Register",
+        guard: "reverse-guarded",
+        layout: "BaseLayout",
+        apis: ["POST /users"],
+        linksTo: ["/login"],
+        description: "Guest-only registration page using @mongez/react-form and shared GoogleButton."
+      },
+      {
+        path: "/404",
+        component: "NotFoundImage",
+        file: "src/apps/front-office/design-system/layouts/page/notFound/NotFoundImage.tsx",
+        module: "home",
+        guard: "public",
+        layout: "BaseLayout",
+        apis: [],
+        linksTo: ["/"],
+        description: "Fallback 404 route redirected to by routerConfigurations.notFound when no route matches."
+      }
+    ];
+
+    const FILES = [
+      { path: "src/main.tsx", cat: "entry", scope: "Shared", role: "Bootstraps app registry, shared config, and starts @mongez/react.", deps: ["src/shared/apps-list.ts", "src/shared/config.ts"], usedBy: ["index.html"] },
+      { path: "src/shared/apps-list.ts", cat: "entry", scope: "Shared", role: "Registers front-office module manifest with @mongez/react-router.", deps: ["src/apps/front-office/front-office-modules.json"], usedBy: ["src/main.tsx"] },
+      { path: "src/shared/config.ts", cat: "entry", scope: "Shared", role: "Configures Helmet, localization locales, and router configurations.", deps: ["src/shared/initial-config.ts", "src/shared/router-configurations.ts", "src/shared/flags.tsx"], usedBy: ["src/main.tsx"] },
+      { path: "src/shared/initial-config.ts", cat: "entry", scope: "Shared", role: "Initializes AES encryption and localStorage cache driver.", deps: ["src/shared/flags.tsx"], usedBy: ["src/shared/config.ts"] },
+      { path: "src/shared/flags.tsx", cat: "entry", scope: "Shared", role: "Typed wrapper around APP_* environment variables with safe defaults.", deps: [".env"], usedBy: ["src/shared/api/config.ts", "src/shared/config.ts", "src/shared/router-configurations.ts"] },
+      { path: "src/shared/router-configurations.ts", cat: "entry", scope: "Shared", role: "Configures lazy module loaders, ProgressBar, root App component, and /404 redirect.", deps: ["src/apps/front-office/utils/urls.ts", "src/apps/front-office/App/index.tsx"], usedBy: ["src/shared/config.ts"] },
+
+      { path: "src/shared/api/config.ts", cat: "api", scope: "Shared", role: "Single source of truth for API baseURL, timeout, default headers, and cache TTL.", deps: ["src/shared/flags.tsx"], usedBy: ["src/shared/api/http-client.ts"] },
+      { path: "src/shared/api/endpoints.ts", cat: "api", scope: "Shared", role: "Centralized domain endpoint definitions (trending, internships, jobs, courses, auth, etc.).", deps: [], usedBy: ["src/shared/services/taxonomy.service.ts", "src/apps/front-office/InternShips/services/internships.service.ts", "src/apps/front-office/Jobs/services/jobs.service.ts", "src/apps/front-office/Courses/services/courses.service.ts", "src/apps/front-office/home/services/home-service.ts", "src/apps/front-office/Register/services/register-services.ts", "src/apps/front-office/account/service/auth.ts"] },
+      { path: "src/shared/api/http-client.ts", cat: "api", scope: "Shared", role: "Configured @mongez/http Endpoint, auth headers, response/error normalization, in-memory TTL cache, and request deduplication.", deps: ["src/shared/api/config.ts", "src/apps/front-office/account/user/index.ts", "src/apps/front-office/utils/urls.ts"], usedBy: ["All domain services", "src/shared/hooks/useAsyncResource.ts", "src/shared/endpoint.ts"] },
+      { path: "src/shared/endpoint.ts", cat: "api", scope: "Shared", role: "Backward-compatible default export re-exporting httpClient.", deps: ["src/shared/api/http-client.ts"], usedBy: ["Legacy/external imports"] },
+      { path: "src/shared/types/models.ts", cat: "api", scope: "Shared", role: "Shared domain TypeScript interfaces for Internship, Job, Course, BigCourse, TrendingItem, UserAccount.", deps: [], usedBy: ["Services", "Pages"] },
+
+      { path: "src/shared/hooks/useAsyncResource.ts", cat: "state", scope: "Shared", role: "Generic async data-fetching hook managing loading, error, refetch, and AbortController cleanup.", deps: ["src/shared/api/http-client.ts"], usedBy: ["CardsCarousel", "LestInternship", "LestJobs", "LestCourses", "LestBigCourses", "InternShips", "TheIntern", "JobsPage", "TheJobPage", "CategoryCourses", "BigCourses", "CoursePage", "BigCoursesPage", "OpportunityFilter"] },
+      { path: "src/apps/front-office/account/atoms/auth-atom.ts", cat: "state", scope: "Shared Auth", role: "Reactive authAtom & useAuth() hook synced with @mongez/cache and @mongez/user.", deps: ["src/apps/front-office/account/user/index.ts"], usedBy: ["Header", "UserInfo", "UserInfoMob", "Login", "TheIntern", "TheJobPage", "CoursePage", "BigCoursesPage", "src/apps/front-office/account/middleware/index.tsx"] },
+      { path: "src/apps/front-office/account/middleware/index.tsx", cat: "state", scope: "Shared Auth", role: "Guardian & ReverseGuardian route middleware guards.", deps: ["src/apps/front-office/account/atoms/auth-atom.ts", "src/apps/front-office/utils/urls.ts"], usedBy: ["src/apps/front-office/utils/router.tsx"] },
+      { path: "src/apps/front-office/account/user/index.ts", cat: "state", scope: "Shared Auth", role: "Single booted @mongez/user instance backed by @mongez/cache.", deps: [], usedBy: ["src/apps/front-office/account/atoms/auth-atom.ts", "src/shared/api/http-client.ts"] },
+
+      { path: "src/shared/services/taxonomy.service.ts", cat: "service", scope: "Shared", role: "Cached getCategories() and getFrameworks() API calls.", deps: ["src/shared/api/endpoints.ts", "src/shared/api/http-client.ts"], usedBy: ["LestInternship", "LestJobs", "OpportunityFilter"] },
+      { path: "src/apps/front-office/home/services/home-service.ts", cat: "service", scope: "Feature (Home)", role: "Provides getTrending() and getHome() API helpers.", deps: ["src/shared/api/endpoints.ts", "src/shared/api/http-client.ts"], usedBy: ["CardsCarousel"] },
+      { path: "src/apps/front-office/InternShips/services/internships.service.ts", cat: "service", scope: "Feature (InternShips)", role: "Provides getInternships(filters) and getInternshipById(id).", deps: ["src/shared/api/endpoints.ts", "src/shared/api/http-client.ts"], usedBy: ["InternShips", "TheIntern", "LestInternship"] },
+      { path: "src/apps/front-office/Jobs/services/jobs.service.ts", cat: "service", scope: "Feature (Jobs)", role: "Provides getJobs(filters) and getJobById(id).", deps: ["src/shared/api/endpoints.ts", "src/shared/api/http-client.ts"], usedBy: ["JobsPage", "TheJobPage", "LestJobs"] },
+      { path: "src/apps/front-office/Courses/services/courses.service.ts", cat: "service", scope: "Feature (Courses)", role: "Provides getCourses(), getCourseById(), getBigCourses(), getBigCourseById().", deps: ["src/shared/api/endpoints.ts", "src/shared/api/http-client.ts"], usedBy: ["LestCourses", "LestBigCourses", "CategoryCourses", "BigCourses", "CoursePage", "BigCoursesPage"] },
+      { path: "src/apps/front-office/Register/services/register-services.ts", cat: "service", scope: "Feature (Auth)", role: "Provides postUserData() and getUserData() against /users endpoint.", deps: ["src/shared/api/endpoints.ts", "src/shared/api/http-client.ts"], usedBy: ["Register", "Login", "FromInCourse"] },
+      { path: "src/apps/front-office/account/service/auth.ts", cat: "service", scope: "Shared Auth", role: "Mongez auth API service wrappers using ENDPOINTS.auth.*", deps: ["src/shared/api/endpoints.ts", "src/shared/api/http-client.ts"], usedBy: ["src/apps/front-office/account/hooks/index.ts"] },
+
+      { path: "src/apps/front-office/App/index.tsx", cat: "shared-ui", scope: "Shared Root", role: "Root provider wrapper (MantineProvider > ModalsProvider > Notifications).", deps: [], usedBy: ["src/shared/router-configurations.ts"] },
+      { path: "src/apps/front-office/design-system/layouts/BaseLayout/BaseLayout.tsx", cat: "shared-ui", scope: "Shared Layout", role: "Full-height flex page shell with Header, semantic <main>, and Footer.", deps: ["Header", "Footer"], usedBy: ["src/apps/front-office/utils/router.tsx"] },
+      { path: "src/apps/front-office/design-system/layouts/Header/Header.tsx", cat: "shared-ui", scope: "Shared Layout", role: "Top navbar & mobile drawer with SPA Links, Spotlight Search, and reactive auth UI.", deps: ["auth-atom.ts", "Search", "UserInfo", "UserInfoMob", "urls.ts"], usedBy: ["BaseLayout"] },
+      { path: "src/apps/front-office/design-system/layouts/Footer/Footer.tsx", cat: "shared-ui", scope: "Shared Layout", role: "Site footer with SPA Links, social links, and brand summary.", deps: ["urls.ts"], usedBy: ["BaseLayout"] },
+      { path: "src/apps/front-office/design-system/layouts/search/Search.tsx", cat: "shared-ui", scope: "Shared UI", role: "Mantine Spotlight quick navigation trigger.", deps: ["urls.ts"], usedBy: ["Header", "UserInfo"] },
+      { path: "src/apps/front-office/design-system/components/OpportunityFilter/OpportunityFilter.tsx", cat: "shared-ui", scope: "Shared UI", role: "Accessible filter form with framework & category datalist suggestions.", deps: ["useAsyncResource", "taxonomy.service.ts"], usedBy: ["InternShips", "JobsPage"] },
+      { path: "src/apps/front-office/design-system/components/StateFeedback/StateFeedback.tsx", cat: "shared-ui", scope: "Shared UI", role: "Unified CardsSkeleton, DetailSkeleton, ErrorState, and EmptyState components.", deps: [], usedBy: ["Home sections", "InternShips", "TheIntern", "JobsPage", "TheJobPage", "CategoryCourses", "BigCourses", "CoursePage", "BigCoursesPage"] },
+      { path: "src/apps/front-office/design-system/components/CompaniesMarquee/CompaniesMarquee.tsx", cat: "shared-ui", scope: "Shared UI", role: "Shared marquee rendering PARTNER_COMPANIES logos.", deps: ["src/shared/data/companies.ts"], usedBy: ["Companies.jsx", "TopCompanies.jsx", "BigCoursesPage"] },
+      { path: "src/apps/front-office/design-system/components/GoogleButton/GoogleButton.tsx", cat: "shared-ui", scope: "Shared UI", role: "Single reusable Google OAuth button.", deps: [], usedBy: ["Register", "FromInCourse"] },
+      { path: "src/apps/front-office/utils/router.tsx", cat: "shared-ui", scope: "Shared Routing", role: "Provides lazyPage() wrapper and route group helpers.", deps: ["BaseLayout", "ProgressBar", "account/middleware"], usedBy: ["All module routes.ts"] },
+      { path: "src/apps/front-office/utils/urls.ts", cat: "shared-ui", scope: "Shared Routing", role: "Centralized route constants and dynamic URL builder helpers.", deps: [], usedBy: ["Header", "Footer", "Search", "Cards", "Pages", "Routes"] },
+
+      { path: "src/apps/front-office/home/pages/HomePage/HomePage.tsx", cat: "page", scope: "Page (/)", role: "Landing page composing hero, carousels, companies, stats, and CTA.", deps: ["PragrapheLogo", "CardsCarousel", "LestInternship", "LestJobs", "LestCourses", "LestBigCourses", "Companies", "StatsContainer", "SeactionRegister"], usedBy: ["home/routes.ts"] },
+      { path: "src/apps/front-office/InternShips/InternshipsPage/InternShips.tsx", cat: "page", scope: "Page (/internships)", role: "Internships listing page with OpportunityFilter and StateFeedback.", deps: ["OpportunityFilter", "internships.service.ts", "useAsyncResource", "StateFeedback"], usedBy: ["InternShips/routes.ts"] },
+      { path: "src/apps/front-office/InternShips/TheInternPage/TheIntern.tsx", cat: "page", scope: "Page (/internships/:id)", role: "Internship detail page with authenticated Apply flow.", deps: ["internships.service.ts", "auth-atom.ts", "StateFeedback"], usedBy: ["InternShips/routes.ts"] },
+      { path: "src/apps/front-office/Jobs/JobsPage/Jobs.tsx", cat: "page", scope: "Page (/jobs)", role: "Jobs listing page with OpportunityFilter and StateFeedback.", deps: ["OpportunityFilter", "jobs.service.ts", "useAsyncResource", "StateFeedback"], usedBy: ["Jobs/routes.ts"] },
+      { path: "src/apps/front-office/Jobs/TheJobPage/TheJobPage.tsx", cat: "page", scope: "Page (/jobs/:id)", role: "Job detail page with probation details and authenticated Apply flow.", deps: ["jobs.service.ts", "auth-atom.ts", "StateFeedback"], usedBy: ["Jobs/routes.ts"] },
+      { path: "src/apps/front-office/Courses/CoursesPage/CoursesPage.tsx", cat: "page", scope: "Page (/courses)", role: "Courses hub page with countdown, TopCompanies, CategoryCourses, BigCourses, and stats.", deps: ["BestStart", "TopCompanies", "CountDown", "CategoryCourses", "BigCourses", "CounterLearners", "LogoInterShips"], usedBy: ["Courses/routes.ts"] },
+      { path: "src/apps/front-office/Courses/CoursePage/CoursePage.tsx", cat: "page", scope: "Page (/courses/:id)", role: "Course detail page with highlights, reviews carousel, and Enroll or FromInCourse.", deps: ["courses.service.ts", "auth-atom.ts", "FromInCourse", "CaroselComment", "StateFeedback"], usedBy: ["Courses/routes.ts"] },
+      { path: "src/apps/front-office/Courses/BigCoursesPage/BigCoursesPage.tsx", cat: "page", scope: "Page (/big-courses/:id)", role: "Placement Guarantee course detail page with marquee, metrics, and FAQs.", deps: ["courses.service.ts", "auth-atom.ts", "CompaniesMarquee", "Acordion", "StateFeedback"], usedBy: ["Courses/routes.ts"] },
+      { path: "src/apps/front-office/Login/component/Login.tsx", cat: "page", scope: "Page (/login)", role: "User login form updating authAtom session.", deps: ["register-services.ts", "auth-atom.ts", "design-system/Form/*"], usedBy: ["Login/routes.ts"] },
+      { path: "src/apps/front-office/Register/component/Register.tsx", cat: "page", scope: "Page (/register)", role: "User signup form creating account via register-services.", deps: ["register-services.ts", "GoogleButton", "design-system/Form/*"], usedBy: ["Register/routes.ts"] },
+
+      { path: "src/apps/front-office/design-system/styles/tokens.css", cat: "style", scope: "Shared Global", role: "Global CSS variables for brand colors, text hierarchy, surfaces, radii, and shadows.", deps: [], usedBy: ["src/apps/front-office/design-system/main.scss"] },
+      { path: "src/apps/front-office/design-system/main.scss", cat: "style", scope: "Shared Global", role: "Imports tokens.css, sets smooth scroll, body defaults, and accessible :focus-visible outlines.", deps: ["tokens.css"], usedBy: ["src/apps/front-office/design-system/index.ts"] },
+      { path: "src/apps/front-office/design-system/layouts/theme.ts", cat: "style", scope: "Shared Theme", role: "Mantine theme & CSS vars helper used for active category border styling.", deps: [], usedBy: ["LestInternship", "LestJobs"] }
+    ];
+
+    const COMPONENT_TREE = {
+      name: "App",
+      file: "src/apps/front-office/App/index.tsx",
+      scope: "Root Providers (MantineProvider > ModalsProvider > Notifications)",
+      children: [
+        {
+          name: "BaseLayout",
+          file: "src/apps/front-office/design-system/layouts/BaseLayout/BaseLayout.tsx",
+          scope: "Shared Page Shell",
+          children: [
+            {
+              name: "Header",
+              file: "src/apps/front-office/design-system/layouts/Header/Header.tsx",
+              scope: "Shared Navigation",
+              children: [
+                { name: "Search (Spotlight)", file: "src/apps/front-office/design-system/layouts/search/Search.tsx", scope: "Shared UI" },
+                { name: "UserInfo (Desktop Auth)", file: "src/apps/front-office/design-system/layouts/userInfo/UserInfo.tsx", scope: "Shared Auth UI" },
+                { name: "UserInfoMob (Mobile Auth)", file: "src/apps/front-office/design-system/layouts/UserInfoMobile/UserInfoMob.tsx", scope: "Shared Auth UI" }
+              ]
+            },
+            {
+              name: "HomePage (/)",
+              file: "src/apps/front-office/home/pages/HomePage/HomePage.tsx",
+              scope: "Page",
+              children: [
+                { name: "PragrapheLogo", file: "src/apps/front-office/design-system/layouts/praghapheLogo/PragrapheLogo.tsx", scope: "Home Section" },
+                { name: "CardsCarousel", file: "src/apps/front-office/design-system/layouts/carousel/CardsCarousel.tsx", scope: "Home Section (GET /trending)" },
+                { name: "LestInternship", file: "src/apps/front-office/design-system/layouts/sectionInternships/LestInternship.tsx", scope: "Home Section (GET /internships, /categories)" },
+                { name: "LestJobs", file: "src/apps/front-office/design-system/layouts/sectionJobs/LestJobs.tsx", scope: "Home Section (GET /jobs, /categories)" },
+                { name: "LestCourses", file: "src/apps/front-office/design-system/layouts/sectionCourses/LestCourses.tsx", scope: "Home Section (GET /courses)" },
+                { name: "LestBigCourses", file: "src/apps/front-office/design-system/layouts/sectionBigCourses/LestBigCourses.tsx", scope: "Home / Route Section (GET /bigCourses)" },
+                {
+                  name: "Companies",
+                  file: "src/apps/front-office/design-system/layouts/seaction-Companies/Companies.jsx",
+                  scope: "Home Section",
+                  children: [
+                    { name: "CompaniesMarquee", file: "src/apps/front-office/design-system/components/CompaniesMarquee/CompaniesMarquee.tsx", scope: "Shared UI" }
+                  ]
+                },
+                { name: "StatsContainer", file: "src/apps/front-office/design-system/layouts/counter/StatsContainer.tsx", scope: "Home Section" },
+                { name: "SeactionRegister", file: "src/apps/front-office/design-system/layouts/Seaction-register/SeactionRegister.tsx", scope: "Home CTA" }
+              ]
+            },
+            {
+              name: "InternShips (/internships)",
+              file: "src/apps/front-office/InternShips/InternshipsPage/InternShips.tsx",
+              scope: "Page",
+              children: [
+                { name: "OpportunityFilter", file: "src/apps/front-office/design-system/components/OpportunityFilter/OpportunityFilter.tsx", scope: "Shared Filter (GET /framework, /categories)" },
+                { name: "StateFeedback", file: "src/apps/front-office/design-system/components/StateFeedback/StateFeedback.tsx", scope: "Shared UI" }
+              ]
+            },
+            {
+              name: "TheIntern (/internships/:id)",
+              file: "src/apps/front-office/InternShips/TheInternPage/TheIntern.tsx",
+              scope: "Page",
+              children: [
+                { name: "StateFeedback", file: "src/apps/front-office/design-system/components/StateFeedback/StateFeedback.tsx", scope: "Shared UI" }
+              ]
+            },
+            {
+              name: "JobsPage (/jobs)",
+              file: "src/apps/front-office/Jobs/JobsPage/Jobs.tsx",
+              scope: "Page",
+              children: [
+                { name: "OpportunityFilter", file: "src/apps/front-office/design-system/components/OpportunityFilter/OpportunityFilter.tsx", scope: "Shared Filter" },
+                { name: "StateFeedback", file: "src/apps/front-office/design-system/components/StateFeedback/StateFeedback.tsx", scope: "Shared UI" }
+              ]
+            },
+            {
+              name: "TheJobPage (/jobs/:id)",
+              file: "src/apps/front-office/Jobs/TheJobPage/TheJobPage.tsx",
+              scope: "Page",
+              children: [
+                { name: "StateFeedback", file: "src/apps/front-office/design-system/components/StateFeedback/StateFeedback.tsx", scope: "Shared UI" }
+              ]
+            },
+            {
+              name: "CoursesPage (/courses)",
+              file: "src/apps/front-office/Courses/CoursesPage/CoursesPage.tsx",
+              scope: "Page",
+              children: [
+                { name: "BestStart", file: "src/apps/front-office/Courses/component/BestStart.tsx", scope: "Courses Hero" },
+                {
+                  name: "TopCompanies",
+                  file: "src/apps/front-office/Courses/component/Companies/TopCompanies.jsx",
+                  scope: "Courses Section",
+                  children: [
+                    { name: "CompaniesMarquee", file: "src/apps/front-office/design-system/components/CompaniesMarquee/CompaniesMarquee.tsx", scope: "Shared UI" }
+                  ]
+                },
+                { name: "CountDown", file: "src/apps/front-office/Courses/component/CountDown/CountDown.tsx", scope: "Courses Offer Timer" },
+                { name: "CategoryCourses", file: "src/apps/front-office/Courses/component/CategoryCourses/CategoryCourses.tsx", scope: "Courses Accordion (GET /courses)" },
+                { name: "BigCourses", file: "src/apps/front-office/Courses/component/BigCourses/BigCourses.tsx", scope: "Placement Courses Grid (GET /bigCourses)" },
+                { name: "CounterLearners", file: "src/apps/front-office/Courses/component/CounterLearners/CounterLearners.tsx", scope: "Courses Metrics" },
+                { name: "LogoInterShips", file: "src/apps/front-office/Courses/component/LogoInterShips/LogoInterShips.tsx", scope: "Courses Bottom Banner" }
+              ]
+            },
+            {
+              name: "CoursePage (/courses/:id)",
+              file: "src/apps/front-office/Courses/CoursePage/CoursePage.tsx",
+              scope: "Page",
+              children: [
+                {
+                  name: "FromInCourse",
+                  file: "src/apps/front-office/Courses/FromInCourse/FromInCourse.tsx",
+                  scope: "Course Inline Signup",
+                  children: [
+                    { name: "GoogleButton", file: "src/apps/front-office/design-system/components/GoogleButton/GoogleButton.tsx", scope: "Shared UI" }
+                  ]
+                },
+                { name: "CaroselComment", file: "src/apps/front-office/Courses/component/CaroselComment/CaroselComment.tsx", scope: "Student Reviews Carousel" }
+              ]
+            },
+            {
+              name: "BigCoursesPage (/big-courses/:id)",
+              file: "src/apps/front-office/Courses/BigCoursesPage/BigCoursesPage.tsx",
+              scope: "Page",
+              children: [
+                { name: "CompaniesMarquee", file: "src/apps/front-office/design-system/components/CompaniesMarquee/CompaniesMarquee.tsx", scope: "Shared UI" },
+                { name: "Acordion", file: "src/apps/front-office/Courses/BigCoursesPage/component/Acordion.tsx", scope: "FAQs Accordion" }
+              ]
+            },
+            {
+              name: "Login (/login)",
+              file: "src/apps/front-office/Login/component/Login.tsx",
+              scope: "Reverse-Guarded Page",
+              children: [
+                { name: "EmailInput / PasswordInput / SubmitButton", file: "src/apps/front-office/design-system/Form/", scope: "Shared Form Controls" }
+              ]
+            },
+            {
+              name: "Register (/register)",
+              file: "src/apps/front-office/Register/component/Register.tsx",
+              scope: "Reverse-Guarded Page",
+              children: [
+                { name: "GoogleButton", file: "src/apps/front-office/design-system/components/GoogleButton/GoogleButton.tsx", scope: "Shared UI" },
+                { name: "TextInput / EmailInput / PasswordInput / SubmitButton", file: "src/apps/front-office/design-system/Form/", scope: "Shared Form Controls" }
+              ]
+            },
+            {
+              name: "Footer",
+              file: "src/apps/front-office/design-system/layouts/Footer/Footer.tsx",
+              scope: "Shared Footer"
+            }
+          ]
+        }
+      ]
+    };
+
+    const PIPELINE_STAGES = [
+      {
+        id: "env",
+        num: "Stage 1",
+        title: ".env & flags.tsx",
+        file: ".env -> src/shared/flags.tsx",
+        detail: "Reads APP_API_URL (currently http://localhost:3000) and environment flags once at startup with safe defaults."
+      },
+      {
+        id: "config",
+        num: "Stage 2",
+        title: "API_CONFIG & ENDPOINTS",
+        file: "src/shared/api/config.ts + endpoints.ts",
+        detail: "Centralizes baseURL, 15s timeout, 5-minute cacheTTLMs, default headers, and all 19 domain endpoint paths."
+      },
+      {
+        id: "http",
+        num: "Stage 3",
+        title: "httpClient & Cache",
+        file: "src/shared/api/http-client.ts",
+        detail: "Wraps @mongez/http Endpoint with auth token injection, 401 redirect handling, in-memory TTL cache, in-flight request deduplication, and normalizeApiError()."
+      },
+      {
+        id: "services",
+        num: "Stage 4",
+        title: "Domain Services",
+        file: "internships / jobs / courses / home / taxonomy / register services",
+        detail: "Clean feature-scoped functions (getInternships, getJobs, getCourses, getBigCourses, getTrending, getCategories, getFrameworks, postUserData, getUserData)."
+      },
+      {
+        id: "hooks",
+        num: "Stage 5",
+        title: "useAsyncResource & authAtom",
+        file: "src/shared/hooks/useAsyncResource.ts + auth-atom.ts",
+        detail: "Provides unified { data, loading, error, refetch } with AbortController cancellation and reactive user authentication state across the app."
+      },
+      {
+        id: "ui",
+        num: "Stage 6",
+        title: "Pages & StateFeedback",
+        file: "Home, InternShips, Jobs, Courses, Login, Register",
+        detail: "UI components remain free of raw HTTP details and render consistent skeletons, retryable errors, and empty states."
+      }
+    ];
+
+    const DATA_MATRIX = [
+      { consumer: "CardsCarousel", hook: "useAsyncResource", service: "getTrending()", endpoint: "GET /trending" },
+      { consumer: "LestInternship", hook: "useAsyncResource", service: "getInternships(), getCategories()", endpoint: "GET /internships, GET /categories" },
+      { consumer: "LestJobs", hook: "useAsyncResource", service: "getJobs(), getCategories()", endpoint: "GET /jobs, GET /categories" },
+      { consumer: "LestCourses", hook: "useAsyncResource", service: "getCourses()", endpoint: "GET /courses" },
+      { consumer: "LestBigCourses", hook: "useAsyncResource", service: "getBigCourses()", endpoint: "GET /bigCourses" },
+      { consumer: "InternShips", hook: "useAsyncResource", service: "getInternships(filterQuery)", endpoint: "GET /internships?..." },
+      { consumer: "TheIntern", hook: "useAsyncResource, useAuth", service: "getInternshipById(id)", endpoint: "GET /internships/:id" },
+      { consumer: "JobsPage", hook: "useAsyncResource", service: "getJobs(filterQuery)", endpoint: "GET /jobs?..." },
+      { consumer: "TheJobPage", hook: "useAsyncResource, useAuth", service: "getJobById(id)", endpoint: "GET /jobs/:id" },
+      { consumer: "OpportunityFilter", hook: "useAsyncResource", service: "getFrameworks(), getCategories()", endpoint: "GET /framework, GET /categories" },
+      { consumer: "CategoryCourses", hook: "useAsyncResource", service: "getCourses()", endpoint: "GET /courses" },
+      { consumer: "BigCourses", hook: "useAsyncResource", service: "getBigCourses()", endpoint: "GET /bigCourses" },
+      { consumer: "CoursePage", hook: "useAsyncResource, useAuth", service: "getCourseById(id)", endpoint: "GET /courses/:id" },
+      { consumer: "BigCoursesPage", hook: "useAsyncResource, useAuth", service: "getBigCourseById(id)", endpoint: "GET /bigCourses/:id" },
+      { consumer: "Login", hook: "useAuth", service: "getUserData(credentials)", endpoint: "GET /users?email=...&password=..." },
+      { consumer: "Register / FromInCourse", hook: "Form submit", service: "postUserData(payload)", endpoint: "POST /users" }
+    ];
+
+    const TOKENS = [
+      { name: "--app-primary", value: "#008bdc", label: "Primary Brand Blue" },
+      { name: "--app-primary-hover", value: "#006aa8", label: "Primary Hover Blue" },
+      { name: "--app-accent", value: "#00a5ec", label: "Accent Sky Blue" },
+      { name: "--app-accent-soft", value: "#eefbff", label: "Hero Soft Surface" },
+      { name: "--app-surface-blue", value: "#eef6ff", label: "Courses Surface Blue" },
+      { name: "--app-navy", value: "#1e366b", label: "Deep Navy Heading" },
+      { name: "--app-text-primary", value: "#333333", label: "Primary Body Text" },
+      { name: "--app-text-secondary", value: "#484848", label: "Secondary Text" },
+      { name: "--app-text-muted", value: "#8a8a8a", label: "Muted Metadata Text" },
+      { name: "--app-bg-subtle", value: "#f8f8f8", label: "Section Subtle Gray" }
+    ];
+
+    const STYLING_MAP = [
+      { element: "Global CSS tokens & brand colors", files: "src/apps/front-office/design-system/styles/tokens.css", notes: "Single source of truth for brand palette, radii, and shadows" },
+      { element: "Global resets & keyboard :focus-visible", files: "src/apps/front-office/design-system/main.scss", notes: "Imported via design-system/index.ts" },
+      { element: "Top Navbar, active link highlight, auth buttons", files: "src/apps/front-office/design-system/layouts/Header/StyleHeader.module.css", notes: "Includes mobile responsive header padding" },
+      { element: "Footer layout & social icons", files: "src/apps/front-office/design-system/layouts/Footer/Footer.module.css", notes: "Dark #333333 container with responsive grid" },
+      { element: "Shared Filter Sidebar inputs & Apply/Clear buttons", files: "src/apps/front-office/design-system/components/OpportunityFilter/OpportunityFilter.module.css", notes: "Shared across Internships and Jobs pages" },
+      { element: "Home sections (Hero, Carousels, Stats, CTA)", files: "HomePage.scss, PragrapheLogo.module.css, CardsCarousel.module.css, LestInternship.module.css, LestJobs.module.css, LestCourses.module.css, LestBigCourses.module.css, Companies.module.css, Stats.module.css, SeactionRegister.module.css", notes: "Scoped CSS Modules + HomePage wrapper class" },
+      { element: "Internships & Jobs list/detail pages", files: "InternShips.module.css, TheIntern.module.css, Jobs.module.css, TheJobPage.module.css", notes: "Sticky filter card & detail cards" },
+      { element: "Courses hub, course detail & placement courses", files: "CoursesPage.module.css, CoursePage.module.css, BigCoursesPage.module.css, BestStart.module.css, BigCourses.module.css, CategoryCourses.module.css, CaroselComment.module.css, Countdown.module.css, CounterLearners.module.css, LogoInterShips.module.css, Acordion.module.css, FromInCourse.module.css", notes: "Fixed CSS typos (text-align, box-shadow)" },
+      { element: "Login, Register & 404 pages", files: "Login.module.css, Register.module.css, NotFoundImage.module.css", notes: "Background graphics and auth card containers" }
+    ];
+
+    const SECTION_META = {
+      overview: { title: "Overview Dashboard", subtitle: "System summary, modernization upgrades, and module inventory" },
+      sitemap: { title: "Interactive Sitemap", subtitle: "Click any route to inspect its module, layout, guard, and API links" },
+      files: { title: "Folder & File Explorer", subtitle: "Search and inspect module roles, dependencies, and consumers" },
+      components: { title: "Component Relationship Trees", subtitle: "Expand/collapse parent-child hierarchies and inspect individual nodes" },
+      dataflow: { title: "Data Flow & Centralized API", subtitle: "Trace how data moves from .env and json-server through services and hooks to UI" },
+      routing: { title: "Routing & Providers", subtitle: "Initialization order, lazy loading, route helpers, and middleware guards" },
+      styling: { title: "Styling & Design Structure", subtitle: "Global CSS tokens, base rules, and where-to-edit guide" }
+    };
+
+    let currentSection = "overview";
+    let routeFilter = "all";
+    let fileCat = "all";
+    let searchTerm = "";
+
+    function setActiveSection(sec) {
+      currentSection = sec;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.section === sec));
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === "section-" + sec));
+      document.getElementById("section-title").textContent = SECTION_META[sec].title;
+      document.getElementById("section-subtitle").textContent = SECTION_META[sec].subtitle;
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => setActiveSection(btn.dataset.section));
+    });
+
+    // Global Search
+    document.getElementById("global-search").addEventListener("input", e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderRoutes();
+      renderFiles();
+      renderDataMatrix();
+      renderStylingTable();
+      if (searchTerm && currentSection === "overview") {
+        // Jump to file explorer if user searches on overview
+        const hasFileMatch = FILES.some(f => f.path.toLowerCase().includes(searchTerm) || f.role.toLowerCase().includes(searchTerm));
+        if (hasFileMatch) setActiveSection("files");
+      }
+    });
+
+    // Sitemap
+    function renderRoutes() {
+      const grid = document.getElementById("route-grid");
+      const filtered = ROUTES.filter(r => {
+        const matchGuard = routeFilter === "all" || r.guard === routeFilter;
+        const matchSearch = !searchTerm ||
+          r.path.toLowerCase().includes(searchTerm) ||
+          r.component.toLowerCase().includes(searchTerm) ||
+          r.module.toLowerCase().includes(searchTerm);
+        return matchGuard && matchSearch;
+      });
+      grid.innerHTML = filtered.map(r => `
+        <div class="item-card" data-route="${r.path}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <code>${r.path}</code>
+            <span class="badge ${r.guard === "public" ? "badge-public" : "badge-guard"}">${r.guard}</span>
+          </div>
+          <div style="font-weight:600; font-size:15px;">${r.component}</div>
+          <div style="font-size:12px; color:var(--text-soft); margin-top:4px;">Module: ${r.module} · Layout: ${r.layout}</div>
+        </div>
+      `).join("") || `<div class="card">No routes match your filter.</div>`;
+
+      grid.querySelectorAll(".item-card").forEach(card => {
+        card.addEventListener("click", () => {
+          grid.querySelectorAll(".item-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          const route = ROUTES.find(x => x.path === card.dataset.route);
+          inspectRoute(route);
+        });
+      });
+    }
+
+    function inspectRoute(r) {
+      const el = document.getElementById("route-inspector");
+      el.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="margin:0;">${r.component}</h3>
+          <span class="badge ${r.guard === "public" ? "badge-public" : "badge-guard"}">${r.guard}</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:8px;">${r.description}</p>
+        <div class="inspector-section">
+          <h4>Route Path &amp; Source File</h4>
+          <div style="margin-bottom:6px;"><code>${r.path}</code></div>
+          <code>${r.file}</code>
+        </div>
+        <div class="inspector-section">
+          <h4>Module &amp; Layout</h4>
+          <div style="font-size:13px;">Module: <strong>${r.module}</strong> · Layout: <strong>${r.layout}</strong></div>
+        </div>
+        <div class="inspector-section">
+          <h4>API Endpoints Consumed</h4>
+          <div class="chip-list">${r.apis.length ? r.apis.map(a => `<span class="rel-chip">${a}</span>`).join("") : '<span style="font-size:12px;color:var(--text-soft)">None (static/navigation only)</span>'}</div>
+        </div>
+        <div class="inspector-section">
+          <h4>Outbound Navigation Paths</h4>
+          <div class="chip-list">${r.linksTo.map(l => `<span class="rel-chip" data-jump-route="${l}">${l}</span>`).join("")}</div>
+        </div>
+      `;
+      el.querySelectorAll("[data-jump-route]").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const target = ROUTES.find(x => x.path === chip.dataset.jumpRoute);
+          if (target) {
+            inspectRoute(target);
+            document.querySelectorAll("#route-grid .item-card").forEach(c => c.classList.toggle("selected", c.dataset.route === target.path));
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll("[data-route-filter]").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("[data-route-filter]").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        routeFilter = pill.dataset.routeFilter;
+        renderRoutes();
+      });
+    });
+
+    // File Explorer
+    document.getElementById("file-total-badge").textContent = FILES.length;
+
+    function renderFiles() {
+      const list = document.getElementById("file-list");
+      const filtered = FILES.filter(f => {
+        const matchCat = fileCat === "all" || f.cat === fileCat;
+        const matchSearch = !searchTerm ||
+          f.path.toLowerCase().includes(searchTerm) ||
+          f.role.toLowerCase().includes(searchTerm) ||
+          f.scope.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+      list.innerHTML = filtered.map(f => `
+        <div class="file-row" data-file="${f.path}">
+          <div>
+            <code>${f.path}</code>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">${f.role}</div>
+          </div>
+          <span class="badge ${f.scope.startsWith("Shared") ? "badge-shared" : "badge-feature"}">${f.scope}</span>
+        </div>
+      `).join("") || `<div class="card">No files match your search/filter.</div>`;
+
+      list.querySelectorAll(".file-row").forEach(row => {
+        row.addEventListener("click", () => {
+          list.querySelectorAll(".file-row").forEach(r => r.classList.remove("selected"));
+          row.classList.add("selected");
+          const file = FILES.find(x => x.path === row.dataset.file);
+          inspectFile(file);
+        });
+      });
+    }
+
+    function inspectFile(f) {
+      const el = document.getElementById("file-inspector");
+      el.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h3 style="margin:0; font-size:15px;">File Inspector</h3>
+          <span class="badge ${f.scope.startsWith("Shared") ? "badge-shared" : "badge-feature"}">${f.scope}</span>
+        </div>
+        <div style="margin-top:8px;"><code>${f.path}</code></div>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:10px;">${f.role}</p>
+        <div class="inspector-section">
+          <h4>Depends On</h4>
+          <div class="chip-list">${f.deps.length ? f.deps.map(d => `<span class="rel-chip">${d}</span>`).join("") : '<span style="font-size:12px;color:var(--text-soft)">No internal project dependencies</span>'}</div>
+        </div>
+        <div class="inspector-section">
+          <h4>Used By / Dependents</h4>
+          <div class="chip-list">${f.usedBy.map(u => `<span class="rel-chip">${u}</span>`).join("")}</div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll("[data-file-cat]").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("[data-file-cat]").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        fileCat = pill.dataset.fileCat;
+        renderFiles();
+      });
+    });
+
+    // Component Tree
+    function buildTreeHtml(node) {
+      const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+      const toggle = hasChildren ? `<button class="toggle-btn" type="button" aria-label="Toggle children">−</button>` : `<span style="width:20px; display:inline-block;"></span>`;
+      const childrenHtml = hasChildren ? `<ul class="tree-children">${node.children.map(buildTreeHtml).join("")}</ul>` : "";
+      return `
+        <li class="tree-node">
+          <div class="tree-row" data-name="${node.name}" data-file="${node.file}" data-scope="${node.scope}" data-children="${hasChildren ? node.children.map(c => c.name).join(", ") : "None"}">
+            ${toggle}
+            <strong>${node.name}</strong>
+            <span class="badge ${node.scope.includes("Shared") || node.scope.includes("Root") ? "badge-shared" : "badge-feature"}">${node.scope}</span>
+          </div>
+          ${childrenHtml}
+        </li>
+      `;
+    }
+
+    function renderTree() {
+      const container = document.getElementById("component-tree");
+      container.innerHTML = `<ul>${buildTreeHtml(COMPONENT_TREE)}</ul>`;
+      container.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          const li = btn.closest(".tree-node");
+          const ul = li.querySelector(":scope > .tree-children");
+          if (ul) {
+            const collapsed = ul.classList.toggle("collapsed");
+            btn.textContent = collapsed ? "+" : "−";
+          }
+        });
+      });
+      container.querySelectorAll(".tree-row").forEach(row => {
+        row.addEventListener("click", () => {
+          container.querySelectorAll(".tree-row").forEach(r => r.classList.remove("selected"));
+          row.classList.add("selected");
+          document.getElementById("component-inspector").innerHTML = `
+            <h3 style="margin:0;">${row.dataset.name}</h3>
+            <div style="margin-top:8px;"><span class="badge badge-shared">${row.dataset.scope}</span></div>
+            <div class="inspector-section">
+              <h4>Source Path</h4>
+              <code>${row.dataset.file}</code>
+            </div>
+            <div class="inspector-section">
+              <h4>Direct Child Components</h4>
+              <div style="font-size:13px; color:var(--text-muted);">${row.dataset.children}</div>
+            </div>
+          `;
+        });
+      });
+    }
+
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      document.querySelectorAll("#component-tree .tree-children").forEach(ul => ul.classList.remove("collapsed"));
+      document.querySelectorAll("#component-tree .toggle-btn").forEach(b => (b.textContent = "−"));
+    });
+
+    document.getElementById("btn-collapse-all").addEventListener("click", () => {
+      document.querySelectorAll("#component-tree .tree-children").forEach((ul, idx) => {
+        if (idx > 0) ul.classList.add("collapsed");
+      });
+      document.querySelectorAll("#component-tree .toggle-btn").forEach((b, idx) => {
+        if (idx > 0) b.textContent = "+";
+      });
+    });
+
+    // Data Flow
+    function renderPipeline() {
+      const container = document.getElementById("dataflow-pipeline");
+      container.innerHTML = PIPELINE_STAGES.map((s, idx) => `
+        <div class="stage-box ${idx === 0 ? "selected" : ""}" data-stage="${s.id}">
+          <div class="stage-num">${s.num}</div>
+          <div style="font-weight:700; font-size:15px; margin:4px 0;">${s.title}</div>
+          <div style="font-size:11px; color:var(--text-soft);">${s.file}</div>
+        </div>
+      `).join("");
+
+      const showStage = s => {
+        document.getElementById("dataflow-stage-detail").innerHTML = `
+          <h3 style="margin:0 0 6px;">${s.num}: ${s.title}</h3>
+          <div style="margin-bottom:8px;"><code>${s.file}</code></div>
+          <p style="margin:0; font-size:14px; color:var(--text-muted);">${s.detail}</p>
+        `;
+      };
+      showStage(PIPELINE_STAGES[0]);
+
+      container.querySelectorAll(".stage-box").forEach(box => {
+        box.addEventListener("click", () => {
+          container.querySelectorAll(".stage-box").forEach(b => b.classList.remove("selected"));
+          box.classList.add("selected");
+          showStage(PIPELINE_STAGES.find(x => x.id === box.dataset.stage));
+        });
+      });
+    }
+
+    function renderDataMatrix() {
+      const body = document.getElementById("data-matrix-body");
+      const rows = DATA_MATRIX.filter(r =>
+        !searchTerm ||
+        r.consumer.toLowerCase().includes(searchTerm) ||
+        r.service.toLowerCase().includes(searchTerm) ||
+        r.endpoint.toLowerCase().includes(searchTerm)
+      );
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.consumer}</strong></td>
+          <td><code>${r.hook}</code></td>
+          <td><code>${r.service}</code></td>
+          <td><code>${r.endpoint}</code></td>
+        </tr>
+      `).join("");
+    }
+
+    // Styling
+    function renderSwatches() {
+      document.getElementById("swatch-grid").innerHTML = TOKENS.map(t => `
+        <div class="swatch-card">
+          <div class="swatch-box" style="background:${t.value};"></div>
+          <div>
+            <div style="font-weight:600; font-size:13px;">${t.label}</div>
+            <code>${t.name}</code>
+            <div style="font-size:11px; color:var(--text-soft); margin-top:2px;">${t.value}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderStylingTable() {
+      const body = document.getElementById("styling-table-body");
+      const rows = STYLING_MAP.filter(s =>
+        !searchTerm ||
+        s.element.toLowerCase().includes(searchTerm) ||
+        s.files.toLowerCase().includes(searchTerm)
+      );
+      body.innerHTML = rows.map(s => `
+        <tr>
+          <td><strong>${s.element}</strong></td>
+          <td><code>${s.files}</code></td>
+          <td style="color:var(--text-muted);">${s.notes}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Initial renders
+    renderRoutes();
+    inspectRoute(ROUTES[0]);
+    renderFiles();
+    inspectFile(FILES[0]);
+    renderTree();
+    renderPipeline();
+    renderDataMatrix();
+    renderSwatches();
+    renderStylingTable();
+  </script>
+</body>
+</html>

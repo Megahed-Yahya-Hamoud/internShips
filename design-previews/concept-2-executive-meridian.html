@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept 2 — Executive Meridian (Light &amp; Dark Preview)</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'DM Sans', 'Inter', sans-serif; background: #07131f; color: #f8fafc; padding: 24px; }
+    .header-bar { max-width: 1320px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .header-bar h1 { margin: 0; font-size: 22px; }
+    .header-bar p { margin: 4px 0 0; color: #94a3b8; font-size: 13px; }
+    .grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    .frame { border-radius: 14px; overflow: hidden; border: 1px solid #1e3a5f; box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+    .chrome { background: #0d1e30; padding: 10px 14px; font-size: 12px; color: #cbd5e1; display: flex; justify-content: space-between; font-weight: 600; }
+    .light { --bg:#faf9f6; --sf:#ffffff; --bd:#e5e7eb; --tx:#0f2942; --mt:#52657a; --pr:#0f2942; --ac:#0d9488; --gd:#b45309; --gb:#fef3c7; }
+    .dark  { --bg:#07131f; --sf:#0d1e30; --bd:#1e3a5f; --tx:#f0f6fc; --mt:#93adc6; --pr:#2dd4bf; --ac:#2dd4bf; --gd:#fbbf24; --gb:rgba(251,191,36,0.14); }
+    .page { background: var(--bg); color: var(--tx); padding: 20px; min-height: 460px; }
+    .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin: 14px 0; }
+    .card { background: var(--sf); border: 1px solid var(--bd); border-radius: 10px; padding: 16px; }
+    .spot { background: linear-gradient(135deg,#0f2942,#115e59); color:#fff; border-radius:10px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; }
+    .gold { background: var(--gb); color: var(--gd); padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+    .row { background: var(--sf); border: 1px solid var(--bd); border-radius: 8px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div>
+      <h1>Concept 2 — Executive Meridian (Premium Career Authority)</h1>
+      <p>Warm Ivory #FAF9F6 / Navy &amp; Teal (Light) &amp; Obsidian Navy #07131F / Teal #2DD4BF &amp; Gold #FBBF24 (Dark)</p>
+    </div>
+    <a href="./index.html" style="color:#2dd4bf; text-decoration:none; font-size:13px; font-weight:600;">← All 4 Concepts Gallery</a>
+  </div>
+  <div class="grid">
+    <div class="frame">
+      <div class="chrome"><span>01 // Homepage — Light Mode</span><span>#FAF9F6 · #0F2942 · #0D9488</span></div>
+      <div class="page light">
+        <div style="font-size:10px;color:var(--mt);border-bottom:1px solid var(--bd);padding-bottom:8px;display:flex;justify-content:space-between"><span>300K+ HIRING PARTNERS · 21M+ STUDENTS</span><span>LIGHT MODE</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0">
+          <strong style="font-size:16px">INTERNSHIPS<span style="color:var(--ac)">.</span></strong>
+          <div style="display:flex;gap:14px;font-size:12px;color:var(--mt)"><strong style="color:var(--tx)">Discover</strong><span>Internships</span><span>Jobs</span><span>Courses</span></div>
+          <button style="background:var(--ac);color:#fff;border:0;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700">Sign In</button>
+        </div>
+        <div class="split">
+          <div class="card" style="border-left:4px solid var(--ac)">
+            <span class="gold">CAREER LAUNCH PLATFORM</span>
+            <h3 style="margin:8px 0 6px;font-size:20px">Make your career a reality with vetted roles.</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:var(--mt)">Paid internships, fresher engineering jobs, and placement-guaranteed courses.</p>
+            <button style="background:var(--pr);color:#fff;border:0;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700">Browse Internships</button>
+          </div>
+          <div class="spot">
+            <div><span style="font-size:10px;opacity:0.8">FEATURED PLACEMENT TRACK</span><h4 style="margin:6px 0">Full Stack Development</h4><p style="margin:0;font-size:12px;opacity:0.85">6 months · $15,000 stipend · 100% refund guarantee</p></div>
+            <span style="font-size:11px;font-weight:700">Explore Program →</span>
+          </div>
+        </div>
+        <div class="row"><div><strong>Web developer · Softic</strong><div style="font-size:11px;color:var(--mt)">USA · 6 Months · Html, CSS, JS</div></div><strong style="color:var(--ac)">$4,000/mo</strong></div>
+        <div class="row"><div><strong>Back-end developer · Elmansoura</strong><div style="font-size:11px;color:var(--mt)">Germany · 3 Months · Node.js, MongoDB</div></div><strong style="color:var(--ac)">$5,000/mo</strong></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>02 // Homepage — Dark Mode</span><span>#07131F · #2DD4BF · #FBBF24</span></div>
+      <div class="page dark">
+        <div style="font-size:10px;color:var(--mt);border-bottom:1px solid var(--bd);padding-bottom:8px;display:flex;justify-content:space-between"><span>300K+ HIRING PARTNERS · 21M+ STUDENTS</span><span>DARK MODE</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0">
+          <strong style="font-size:16px">INTERNSHIPS<span style="color:var(--ac)">.</span></strong>
+          <div style="display:flex;gap:14px;font-size:12px;color:var(--mt)"><strong style="color:var(--tx)">Discover</strong><span>Internships</span><span>Jobs</span><span>Courses</span></div>
+          <button style="background:var(--ac);color:#07131f;border:0;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700">Sign In</button>
+        </div>
+        <div class="split">
+          <div class="card" style="border-left:4px solid var(--ac)">
+            <span class="gold">CAREER LAUNCH PLATFORM</span>
+            <h3 style="margin:8px 0 6px;font-size:20px">Make your career a reality with vetted roles.</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:var(--mt)">Paid internships, fresher engineering jobs, and placement-guaranteed courses.</p>
+            <button style="background:var(--pr);color:#07131f;border:0;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700">Browse Internships</button>
+          </div>
+          <div class="spot">
+            <div><span style="font-size:10px;opacity:0.8">FEATURED PLACEMENT TRACK</span><h4 style="margin:6px 0">Full Stack Development</h4><p style="margin:0;font-size:12px;opacity:0.85">6 months · $15,000 stipend · 100% refund guarantee</p></div>
+            <span style="font-size:11px;font-weight:700">Explore Program →</span>
+          </div>
+        </div>
+        <div class="row"><div><strong>Web developer · Softic</strong><div style="font-size:11px;color:var(--mt)">USA · 6 Months · Html, CSS, JS</div></div><strong style="color:var(--ac)">$4,000/mo</strong></div>
+        <div class="row"><div><strong>Back-end developer · Elmansoura</strong><div style="font-size:11px;color:var(--mt)">Germany · 3 Months · Node.js, MongoDB</div></div><strong style="color:var(--ac)">$5,000/mo</strong></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>03 // Internship Detail — Light Mode</span><span>Structured Opportunity View</span></div>
+      <div class="page light">
+        <div class="card" style="border-left:4px solid var(--ac)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><span class="gold">ACTIVELY HIRING</span><h3 style="margin:8px 0 2px">Front-end developer</h3><div style="font-size:12px;color:var(--mt)">MH Sites · India · 3 weeks ago</div></div>
+            <button style="background:var(--ac);color:#fff;border:0;padding:8px 14px;border-radius:6px;font-weight:700">Apply Now</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);font-size:12px">
+            <div><span style="color:var(--mt)">START DATE</span><br/><strong>Immediately</strong></div>
+            <div><span style="color:var(--mt)">DURATION</span><br/><strong>3 Months</strong></div>
+            <div><span style="color:var(--mt)">SALARY</span><br/><strong>$8,000 /mo</strong></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px"><strong>Skills Required</strong><div style="display:flex;gap:6px;margin-top:8px"><span class="gold">Html</span><span class="gold">CSS</span><span class="gold">JS</span><span class="gold">BootStrap</span><span class="gold">GitHub</span></div></div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>04 // Internship Detail — Dark Mode</span><span>Structured Opportunity View</span></div>
+      <div class="page dark">
+        <div class="card" style="border-left:4px solid var(--ac)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><span class="gold">ACTIVELY HIRING</span><h3 style="margin:8px 0 2px">Front-end developer</h3><div style="font-size:12px;color:var(--mt)">MH Sites · India · 3 weeks ago</div></div>
+            <button style="background:var(--ac);color:#07131f;border:0;padding:8px 14px;border-radius:6px;font-weight:700">Apply Now</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);font-size:12px">
+            <div><span style="color:var(--mt)">START DATE</span><br/><strong>Immediately</strong></div>
+            <div><span style="color:var(--mt)">DURATION</span><br/><strong>3 Months</strong></div>
+            <div><span style="color:var(--mt)">SALARY</span><br/><strong>$8,000 /mo</strong></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px"><strong>Skills Required</strong><div style="display:flex;gap:6px;margin-top:8px"><span class="gold">Html</span><span class="gold">CSS</span><span class="gold">JS</span><span class="gold">BootStrap</span><span class="gold">GitHub</span></div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

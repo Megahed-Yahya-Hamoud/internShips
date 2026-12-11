@@ -1,0 +1,25 @@
+:root {
+  /* Brand palette */
+  --app-primary: #008bdc;
+  --app-primary-hover: #006aa8;
+  --app-accent: #00a5ec;
+  --app-accent-soft: #eefbff;
+  --app-surface-blue: #eef6ff;
+  --app-navy: #1e366b;
+
+  /* Text colors */
+  --app-text-primary: #333333;
+  --app-text-secondary: #484848;
+  --app-text-muted: #8a8a8a;
+
+  /* Surfaces & borders */
+  --app-bg-page: #ffffff;
+  --app-bg-subtle: #f8f8f8;
+  --app-border-light: #e5e7eb;
+
+  /* Radii & elevation */
+  --app-radius-sm: 6px;
+  --app-radius-md: 10px;
+  --app-radius-lg: 15px;
+  --app-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+}

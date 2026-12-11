@@ -1,0 +1,6 @@
+dist
+build
+node_modules
+coverage
+docs
+vite.config.ts.timestamp-*.mjs

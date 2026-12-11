@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept 1 — Nordic Slate (Light &amp; Dark Preview)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; background: #0b1120; color: #f8fafc; padding: 24px; }
+    .header-bar { max-width: 1320px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .header-bar h1 { margin: 0; font-size: 22px; }
+    .header-bar p { margin: 4px 0 0; color: #94a3b8; font-size: 13px; }
+    .grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    .frame { border-radius: 14px; overflow: hidden; border: 1px solid #334155; box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+    .chrome { background: #1e293b; padding: 10px 14px; font-size: 12px; color: #cbd5e1; display: flex; justify-content: space-between; font-weight: 600; }
+    .light { --bg:#f8fafc; --sf:#ffffff; --sf2:#f1f5f9; --bd:#e2e8f0; --tx:#0f172a; --mt:#64748b; --pr:#2563eb; --ps:#eff6ff; --bg2:#dcfce7; --fg2:#166534; }
+    .dark  { --bg:#0b1120; --sf:#111827; --sf2:#1e293b; --bd:#1f2937; --tx:#f1f5f9; --mt:#94a3b8; --pr:#38bdf8; --ps:rgba(56,189,248,0.14); --bg2:rgba(34,197,94,0.16); --fg2:#4ade80; }
+    .page { background: var(--bg); color: var(--tx); padding: 20px; min-height: 460px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--sf); border: 1px solid var(--bd); border-radius: 10px; margin-bottom: 18px; }
+    .btn { padding: 7px 14px; border-radius: 8px; border: 0; background: var(--pr); color: #fff; font-weight: 700; font-size: 12px; }
+    .dark .btn { color: #0b1120; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .card { background: var(--sf); border: 1px solid var(--bd); border-radius: 12px; padding: 14px; }
+    .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--bg2); color: var(--fg2); }
+    .inner { display: grid; grid-template-columns: 180px 1fr; gap: 14px; }
+    .inp { width: 100%; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--bd); background: var(--sf2); color: var(--tx); font-size: 12px; margin: 4px 0 10px; }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div>
+      <h1>Concept 1 — Nordic Slate (Modern Minimal SaaS)</h1>
+      <p>Alabaster #F8FAFC / Cobalt #2563EB (Light) &amp; Deep Graphite #0B1120 / Electric Sky #38BDF8 (Dark)</p>
+    </div>
+    <a href="./index.html" style="color:#38bdf8; text-decoration:none; font-size:13px; font-weight:600;">← All 4 Concepts Gallery</a>
+  </div>
+  <div class="grid">
+    <div class="frame">
+      <div class="chrome"><span>01 // Homepage — Light Mode</span><span>#F8FAFC · #2563EB</span></div>
+      <div class="page light">
+        <div class="nav">
+          <strong>● Internships</strong>
+          <div style="display:flex;gap:14px;font-size:12px;color:var(--mt)"><span style="color:var(--pr);font-weight:700">Home</span><span>Internships</span><span>Jobs</span><span>Courses</span></div>
+          <div style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;padding:5px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd)">Search ⌘K</span><button class="btn">Register</button></div>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:26px;letter-spacing:-0.03em">Launch your tech career with verified internships &amp; courses.</h2>
+        <p style="margin:0 0 14px;color:var(--mt);font-size:13px">25+ active internships, 25+ fresher jobs, and 9 certified training tracks.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;background:var(--ps);color:var(--pr);border:1px solid var(--pr)">All</span>
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;background:var(--sf);border:1px solid var(--bd)">Big brands</span>
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;background:var(--sf);border:1px solid var(--bd)">Work from home</span>
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;background:var(--sf);border:1px solid var(--bd)">Design</span>
+        </div>
+        <div class="cards">
+          <div class="card"><span class="badge">Actively Hiring</span><h4 style="margin:8px 0 4px">Front-end Developer</h4><div style="font-size:12px;color:var(--mt)">MH Sites · India<br/>3 Months · $8,000/mo</div></div>
+          <div class="card"><span class="badge">Actively Hiring</span><h4 style="margin:8px 0 4px">Flutter Developer</h4><div style="font-size:12px;color:var(--mt)">Egypt Web · Egypt<br/>5 Months · $7,000/mo</div></div>
+          <div class="card"><span class="badge" style="background:var(--ps);color:var(--pr)">4.5 ★ Course</span><h4 style="margin:8px 0 4px">Full Stack Placement</h4><div style="font-size:12px;color:var(--mt)">6 Months<br/>$15,000 Stipend</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>02 // Homepage — Dark Mode</span><span>#0B1120 · #38BDF8</span></div>
+      <div class="page dark">
+        <div class="nav">
+          <strong>● Internships</strong>
+          <div style="display:flex;gap:14px;font-size:12px;color:var(--mt)"><span style="color:var(--pr);font-weight:700">Home</span><span>Internships</span><span>Jobs</span><span>Courses</span></div>
+          <div style="display:flex;gap:8px;align-items:center"><span style="font-size:11px;padding:5px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd)">Search ⌘K</span><button class="btn">Register</button></div>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:26px;letter-spacing:-0.03em">Launch your tech career with verified internships &amp; courses.</h2>
+        <p style="margin:0 0 14px;color:var(--mt);font-size:13px">25+ active internships, 25+ fresher jobs, and 9 certified training tracks.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;background:var(--ps);color:var(--pr);border:1px solid var(--pr)">All</span>
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;background:var(--sf);border:1px solid var(--bd)">Big brands</span>
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;background:var(--sf);border:1px solid var(--bd)">Work from home</span>
+          <span style="padding:5px 11px;border-radius:999px;font-size:11px;background:var(--sf);border:1px solid var(--bd)">Design</span>
+        </div>
+        <div class="cards">
+          <div class="card"><span class="badge">Actively Hiring</span><h4 style="margin:8px 0 4px">Front-end Developer</h4><div style="font-size:12px;color:var(--mt)">MH Sites · India<br/>3 Months · $8,000/mo</div></div>
+          <div class="card"><span class="badge">Actively Hiring</span><h4 style="margin:8px 0 4px">Flutter Developer</h4><div style="font-size:12px;color:var(--mt)">Egypt Web · Egypt<br/>5 Months · $7,000/mo</div></div>
+          <div class="card"><span class="badge" style="background:var(--ps);color:var(--pr)">4.5 ★ Course</span><h4 style="margin:8px 0 4px">Full Stack Placement</h4><div style="font-size:12px;color:var(--mt)">6 Months<br/>$15,000 Stipend</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>03 // Internships Directory — Light Mode</span><span>Filter Sidebar + Grid</span></div>
+      <div class="page light">
+        <div class="inner">
+          <div class="card">
+            <strong style="font-size:13px">Filters</strong>
+            <div style="font-size:11px;color:var(--mt);margin-top:8px">Keyword</div><input class="inp" value="Front-end" readonly />
+            <div style="font-size:11px;color:var(--mt)">Location</div><input class="inp" value="Egypt" readonly />
+            <div style="font-size:11px;color:var(--mt)">Min Salary</div><input class="inp" value="5000" readonly />
+            <button class="btn" style="width:100%">Apply Filters</button>
+          </div>
+          <div>
+            <strong style="font-size:15px">25 Internships Available</strong>
+            <div class="card" style="margin-top:10px"><span class="badge">Actively Hiring</span><h4 style="margin:6px 0">Front-end developer — MH Sites</h4><div style="font-size:12px;color:var(--mt)">India · 3 Months · $8,000/mo</div></div>
+            <div class="card" style="margin-top:10px"><span class="badge">Actively Hiring</span><h4 style="margin:6px 0">Full-stack developer — Softic</h4><div style="font-size:12px;color:var(--mt)">Egypt · 5 Months · $8,000/mo</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>04 // Internships Directory — Dark Mode</span><span>Filter Sidebar + Grid</span></div>
+      <div class="page dark">
+        <div class="inner">
+          <div class="card">
+            <strong style="font-size:13px">Filters</strong>
+            <div style="font-size:11px;color:var(--mt);margin-top:8px">Keyword</div><input class="inp" value="Front-end" readonly />
+            <div style="font-size:11px;color:var(--mt)">Location</div><input class="inp" value="Egypt" readonly />
+            <div style="font-size:11px;color:var(--mt)">Min Salary</div><input class="inp" value="5000" readonly />
+            <button class="btn" style="width:100%">Apply Filters</button>
+          </div>
+          <div>
+            <strong style="font-size:15px">25 Internships Available</strong>
+            <div class="card" style="margin-top:10px"><span class="badge">Actively Hiring</span><h4 style="margin:6px 0">Front-end developer — MH Sites</h4><div style="font-size:12px;color:var(--mt)">India · 3 Months · $8,000/mo</div></div>
+            <div class="card" style="margin-top:10px"><span class="badge">Actively Hiring</span><h4 style="margin:6px 0">Full-stack developer — Softic</h4><div style="font-size:12px;color:var(--mt)">Egypt · 5 Months · $8,000/mo</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

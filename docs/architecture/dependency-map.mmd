@@ -1,0 +1,84 @@
+flowchart TD
+    Main["src/main.tsx"] --> AppsList["src/shared/apps-list.ts"]
+    Main --> Config["src/shared/config.ts"]
+    Config --> InitialConfig["src/shared/initial-config.ts"]
+    Config --> RouterConfig["src/shared/router-configurations.ts"]
+    RouterConfig --> Flags["src/shared/flags.tsx"]
+
+    Flags --> ApiConfig["src/shared/api/config.ts"]
+    ApiConfig --> HttpClient["src/shared/api/http-client.ts"]
+    Endpoints["src/shared/api/endpoints.ts"] --> Services
+    HttpClient --> Services
+
+    AuthAtom["account/atoms/auth-atom.ts"] --> User["account/user/index.ts"]
+    AuthAtom --> Middleware["account/middleware/index.tsx"]
+    Middleware --> RouterHelper["utils/router.tsx"]
+
+    RouterConfig --> AppRoot["App/index.tsx"]
+    RouterConfig --> FOProvider["front-office-provider.ts"]
+    FOProvider --> DesignSystem["design-system/index.ts"]
+    DesignSystem --> MainScss["design-system/main.scss"]
+    MainScss --> TokensCss["design-system/styles/tokens.css"]
+
+    RouterHelper --> BaseLayout["design-system/layouts/BaseLayout/BaseLayout.tsx"]
+    BaseLayout --> Header["Header.tsx"]
+    BaseLayout --> Footer["Footer.tsx"]
+    Header --> AuthAtom
+    Header --> Search["Search.tsx"]
+    Header --> UserInfo["UserInfo.tsx"]
+    Header --> UserInfoMob["UserInfoMob.tsx"]
+
+    subgraph Services["Domain Services"]
+      HomeSvc["home/services/home-service.ts"]
+      TaxSvc["shared/services/taxonomy.service.ts"]
+      InternSvc["InternShips/services/internships.service.ts"]
+      JobsSvc["Jobs/services/jobs.service.ts"]
+      CourseSvc["Courses/services/courses.service.ts"]
+      RegSvc["Register/services/register-services.ts"]
+    end
+
+    AsyncHook["shared/hooks/useAsyncResource.ts"] --> HttpClient
+    OppFilter["design-system/components/OpportunityFilter/OpportunityFilter.tsx"] --> TaxSvc
+    OppFilter --> AsyncHook
+    MarqueeComp["design-system/components/CompaniesMarquee/CompaniesMarquee.tsx"] --> CompaniesData["shared/data/companies.ts"]
+
+    HomePage["HomePage.tsx"] --> CardsCarousel["CardsCarousel.tsx"]
+    HomePage --> LestInternship["LestInternship.tsx"]
+    HomePage --> LestJobs["LestJobs.tsx"]
+    HomePage --> LestCourses["LestCourses.tsx"]
+    HomePage --> LestBigCourses["LestBigCourses.tsx"]
+    HomePage --> Companies["Companies.jsx"] --> MarqueeComp
+
+    CardsCarousel --> HomeSvc
+    LestInternship --> InternSvc
+    LestInternship --> TaxSvc
+    LestJobs --> JobsSvc
+    LestJobs --> TaxSvc
+    LestCourses --> CourseSvc
+    LestBigCourses --> CourseSvc
+
+    InternShipsPage["InternShips.tsx"] --> OppFilter
+    InternShipsPage --> InternSvc
+    TheInternPage["TheIntern.tsx"] --> InternSvc
+    TheInternPage --> AuthAtom
+
+    JobsPage["Jobs.tsx"] --> OppFilter
+    JobsPage --> JobsSvc
+    TheJobPage["TheJobPage.tsx"] --> JobsSvc
+    TheJobPage --> AuthAtom
+
+    CoursesPage["CoursesPage.tsx"] --> TopCompanies["TopCompanies.jsx"] --> MarqueeComp
+    CoursesPage --> CategoryCourses["CategoryCourses.tsx"] --> CourseSvc
+    CoursesPage --> BigCourses["BigCourses.tsx"] --> CourseSvc
+    CoursePage["CoursePage.tsx"] --> CourseSvc
+    CoursePage --> AuthAtom
+    CoursePage --> FromInCourse["FromInCourse.tsx"] --> GoogleButton["GoogleButton.tsx"]
+    CoursePage --> FromInCourse --> RegSvc
+    BigCoursesPage["BigCoursesPage.tsx"] --> CourseSvc
+    BigCoursesPage --> MarqueeComp
+    BigCoursesPage --> AuthAtom
+
+    LoginPage["Login.tsx"] --> RegSvc
+    LoginPage --> AuthAtom
+    RegisterPage["Register.tsx"] --> RegSvc
+    RegisterPage --> GoogleButton

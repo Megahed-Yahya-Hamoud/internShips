@@ -1,0 +1,121 @@
+.styleLogoInter {
+  background-image: url("./background.png.webp");
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+  min-height: 410px;
+  height: auto;
+  padding: 10px 16px 28px;
+  background-color: #0565c8;
+}
+
+.logo {
+  margin-top: 0px;
+  display: flex;
+  color: white;
+  justify-content: space-evenly;
+  align-items: center;
+  color: white;
+}
+
+.kickstart {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+  max-width: 496px;
+}
+
+.scratch {
+  color: #f8f8f8;
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.upBtn {
+  margin: 12px auto 0;
+  padding: 0 clamp(16px, 6vw, 140px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btnWeeks {
+  background-color: #003984;
+  margin-right: 0;
+  color: #fff;
+  margin-bottom: 12px;
+
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  border-radius: 4px;
+  text-align: center;
+  padding: 12px 16px;
+  width: min(210px, 100%);
+}
+
+.btnMonths {
+  background-color: #fff;
+  color: #002966;
+
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  border-radius: 4px;
+  text-align: center;
+  padding: 12px 16px;
+  width: min(250px, 100%);
+}
+
+@media (max-width: 991px) {
+    .styleLogoInter {
+        padding:10px 10px 50px 10px;
+        background-image: url("./background_mobile.png.webp");
+        background-position: bottom;
+        background-repeat: no-repeat;
+        background-size: contain;
+        height: 100%;
+        height: auto;
+        padding-top: 10px;
+        background-color: #0565c8;
+      }
+      
+  .logo {
+    display: grid;
+    margin: 0px 20px;
+  }
+  .kickstart {
+    margin-bottom: 0px;
+  }
+}
+
+@media (max-width: 750px) {
+  .upBtn {
+    margin: 12px 0 0;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .upBtn {
+    margin: 12px 0 0;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 501px) {
+  .upBtn {
+    margin: 12px 0 0;
+    padding: 0 12px;
+    display: grid;
+  }
+  .btnWeeks,
+  .btnMonths {
+    width: 100%;
+  }
+}

@@ -1,0 +1,70 @@
+.form {
+  text-align: start;
+  padding: 16px 20px 20px;
+}
+
+.fieldGroup {
+  margin-bottom: 14px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text-secondary, #484848);
+  margin-bottom: 6px;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d0d7de;
+  padding: 8px 12px;
+  border-radius: var(--app-radius-sm, 6px);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--app-primary, #008bdc);
+  box-shadow: 0 0 0 3px rgba(0, 139, 220, 0.15);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.submitBtn,
+.resetBtn {
+  flex: 1;
+  border-radius: var(--app-radius-sm, 6px);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.submitBtn {
+  border: 1px solid var(--app-primary, #008bdc);
+  background-color: var(--app-primary, #008bdc);
+  color: #ffffff;
+}
+
+.submitBtn:hover {
+  background-color: var(--app-primary-hover, #006aa8);
+}
+
+.resetBtn {
+  border: 1px solid #d0d7de;
+  background-color: #ffffff;
+  color: var(--app-text-secondary, #484848);
+}
+
+.resetBtn:hover {
+  background-color: #f4f6f8;
+}

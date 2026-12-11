@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept 3 — Launchpad Studio (Light &amp; Dark Preview)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; background: #141210; color: #f5f0e8; padding: 24px; }
+    .header-bar { max-width: 1320px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .header-bar h1 { margin: 0; font-size: 22px; }
+    .header-bar p { margin: 4px 0 0; color: #a89f93; font-size: 13px; }
+    .grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    .frame { border-radius: 14px; overflow: hidden; border: 1px solid #2e2924; box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+    .chrome { background: #1e1b18; padding: 10px 14px; font-size: 12px; color: #d6cec2; display: flex; justify-content: space-between; font-weight: 600; }
+    .light { --bg:#fbf8f3; --sf:#ffffff; --rail:#f3ede2; --bd:#e6dfd3; --tx:#18181b; --mt:#6b665e; --pr:#e05a47; --sg:#2e6f5e; --sgb:#e7f3ef; }
+    .dark  { --bg:#141210; --sf:#1e1b18; --rail:#191614; --bd:#2e2924; --tx:#f5f0e8; --mt:#a89f93; --pr:#f27a66; --sg:#4ade80; --sgb:rgba(74,222,128,0.14); }
+    .page { background: var(--bg); color: var(--tx); min-height: 460px; display: grid; grid-template-columns: 155px 1fr; }
+    .rail { background: var(--rail); border-right: 1px solid var(--bd); padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .r-item { padding: 7px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--mt); }
+    .r-item.act { background: var(--sf); color: var(--tx); border: 1px solid var(--bd); }
+    .main { padding: 20px; }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-size: 32px; line-height: 1.05; margin: 0 0 8px; font-weight: 400; }
+    .card { background: var(--sf); border: 1px solid var(--bd); border-radius: 10px; padding: 14px; }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div>
+      <h1>Concept 3 — Launchpad Studio (Editorial Career Workspace)</h1>
+      <p>Warm Paper #FBF8F3 / Coral &amp; Sage (Light) &amp; Warm Espresso #141210 / Soft Coral &amp; Mint (Dark)</p>
+    </div>
+    <a href="./index.html" style="color:#f27a66; text-decoration:none; font-size:13px; font-weight:600;">← All 4 Concepts Gallery</a>
+  </div>
+  <div class="grid">
+    <div class="frame">
+      <div class="chrome"><span>01 // Homepage — Light Mode</span><span>Left Rail + Serif Hero</span></div>
+      <div class="page light">
+        <div class="rail">
+          <strong>Launchpad.</strong>
+          <div class="r-item act">Overview</div><div class="r-item">Internships</div><div class="r-item">Fresher Jobs</div><div class="r-item">Courses</div><div class="r-item">Guarantee</div>
+        </div>
+        <div class="main">
+          <h2 class="serif">Where ambitious students meet remarkable teams.</h2>
+          <p style="margin:0 0 14px;font-size:12px;color:var(--mt)">Curated internships, entry-level roles, and certified skill tracks.</p>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px">
+            <div class="card" style="background:var(--sgb);border-color:transparent">
+              <span style="font-size:10px;font-weight:700;color:var(--sg)">PLACEMENT GUARANTEE</span>
+              <h4 style="margin:8px 0 4px">Full Stack &amp; Data Science</h4>
+              <p style="font-size:12px;color:var(--mt);margin:0">6 months · 100% refund if not hired</p>
+            </div>
+            <div class="card">
+              <span style="font-size:10px;font-weight:700;color:var(--pr)">INTERNSHIP</span>
+              <h4 style="margin:6px 0 2px">Flutter · Egypt Web</h4>
+              <div style="font-size:11px;color:var(--mt)">Egypt · $7,000/mo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>02 // Homepage — Dark Mode</span><span>Left Rail + Espresso Dark</span></div>
+      <div class="page dark">
+        <div class="rail">
+          <strong>Launchpad.</strong>
+          <div class="r-item act">Overview</div><div class="r-item">Internships</div><div class="r-item">Fresher Jobs</div><div class="r-item">Courses</div><div class="r-item">Guarantee</div>
+        </div>
+        <div class="main">
+          <h2 class="serif">Where ambitious students meet remarkable teams.</h2>
+          <p style="margin:0 0 14px;font-size:12px;color:var(--mt)">Curated internships, entry-level roles, and certified skill tracks.</p>
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px">
+            <div class="card" style="background:var(--sgb);border-color:transparent">
+              <span style="font-size:10px;font-weight:700;color:var(--sg)">PLACEMENT GUARANTEE</span>
+              <h4 style="margin:8px 0 4px">Full Stack &amp; Data Science</h4>
+              <p style="font-size:12px;color:var(--mt);margin:0">6 months · 100% refund if not hired</p>
+            </div>
+            <div class="card">
+              <span style="font-size:10px;font-weight:700;color:var(--pr)">INTERNSHIP</span>
+              <h4 style="margin:6px 0 2px">Flutter · Egypt Web</h4>
+              <div style="font-size:11px;color:var(--mt)">Egypt · $7,000/mo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>03 // Courses Hub — Light Mode</span><span>Editorial Grid</span></div>
+      <div class="page light">
+        <div class="rail"><strong>Launchpad.</strong><div class="r-item">Overview</div><div class="r-item">Internships</div><div class="r-item">Jobs</div><div class="r-item act">Courses</div></div>
+        <div class="main">
+          <h3 class="serif" style="font-size:26px">Certified Online Trainings</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">8 WEEKS · ★ 4.1</span><h4 style="margin:4px 0">Web Development</h4><div style="font-size:11px;color:var(--mt)">91,500 learners</div></div>
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">6 WEEKS · ★ 4.5</span><h4 style="margin:4px 0">Machine Learning</h4><div style="font-size:11px;color:var(--mt)">28,865 learners</div></div>
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">9 WEEKS · ★ 4.4</span><h4 style="margin:4px 0">Data Science</h4><div style="font-size:11px;color:var(--mt)">30,900 learners</div></div>
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">6 WEEKS · ★ 4.4</span><h4 style="margin:4px 0">Android Developer</h4><div style="font-size:11px;color:var(--mt)">28,900 learners</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>04 // Courses Hub — Dark Mode</span><span>Editorial Grid</span></div>
+      <div class="page dark">
+        <div class="rail"><strong>Launchpad.</strong><div class="r-item">Overview</div><div class="r-item">Internships</div><div class="r-item">Jobs</div><div class="r-item act">Courses</div></div>
+        <div class="main">
+          <h3 class="serif" style="font-size:26px">Certified Online Trainings</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">8 WEEKS · ★ 4.1</span><h4 style="margin:4px 0">Web Development</h4><div style="font-size:11px;color:var(--mt)">91,500 learners</div></div>
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">6 WEEKS · ★ 4.5</span><h4 style="margin:4px 0">Machine Learning</h4><div style="font-size:11px;color:var(--mt)">28,865 learners</div></div>
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">9 WEEKS · ★ 4.4</span><h4 style="margin:4px 0">Data Science</h4><div style="font-size:11px;color:var(--mt)">30,900 learners</div></div>
+            <div class="card"><span style="font-size:10px;color:var(--sg);font-weight:700">6 WEEKS · ★ 4.4</span><h4 style="margin:4px 0">Android Developer</h4><div style="font-size:11px;color:var(--mt)">28,900 learners</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept 4 — Velocity Pulse (Light &amp; Dark Preview)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Space Grotesk', 'Inter', sans-serif; background: #070714; color: #eef2ff; padding: 24px; }
+    .header-bar { max-width: 1320px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .header-bar h1 { margin: 0; font-size: 22px; }
+    .header-bar p { margin: 4px 0 0; color: #9ca3cf; font-size: 13px; }
+    .grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+    .frame { border-radius: 14px; overflow: hidden; border: 1px solid rgba(129,140,248,0.28); box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+    .chrome { background: #101024; padding: 10px 14px; font-size: 12px; color: #cbd5e1; display: flex; justify-content: space-between; font-weight: 600; }
+    .light { --bg:#f3f4fa; --sf:#ffffff; --bd:#e0e4f2; --tx:#111026; --mt:#5c5a7a; --pr:#4f46e5; --cy:#06b6d4; }
+    .dark  { --bg:#070714; --sf:#101024; --bd:rgba(129,140,248,0.25); --tx:#eef2ff; --mt:#9ca3cf; --pr:#818cf8; --cy:#22d3ee; }
+    .page { background: var(--bg); color: var(--tx); padding: 20px; min-height: 460px; }
+    .nav { background: var(--sf); border: 1px solid var(--bd); border-radius: 999px; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .grad { background: linear-gradient(135deg,#4f46e5,#06b6d4); color:#fff; border-radius:14px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card { background: var(--sf); border: 1px solid var(--bd); border-radius: 14px; padding: 14px; }
+  </style>
+</head>
+<body>
+  <div class="header-bar">
+    <div>
+      <h1>Concept 4 — Velocity Pulse (Bold Contemporary Bento)</h1>
+      <p>Cool Mist #F3F4FA / Indigo-Cyan (Light) &amp; Midnight Void #070714 / Neon Indigo &amp; Cyan (Dark)</p>
+    </div>
+    <a href="./index.html" style="color:#22d3ee; text-decoration:none; font-size:13px; font-weight:600;">← All 4 Concepts Gallery</a>
+  </div>
+  <div class="grid">
+    <div class="frame">
+      <div class="chrome"><span>01 // Homepage — Light Mode</span><span>Floating Pill Nav + Bento</span></div>
+      <div class="page light">
+        <div class="nav"><strong>⚡ Velocity</strong><div style="display:flex;gap:12px;font-size:12px;color:var(--mt)"><span style="color:var(--pr);font-weight:700">Home</span><span>Internships</span><span>Jobs</span><span>Courses</span></div><span style="background:var(--pr);color:#fff;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700">Get Started</span></div>
+        <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:12px">
+          <div class="grad"><div><span style="font-size:10px;background:rgba(255,255,255,0.2);padding:3px 8px;border-radius:999px">TRENDING</span><h3 style="margin:8px 0 6px;font-size:20px">Level up fast with high-growth internships.</h3></div><span style="background:#fff;color:#4f46e5;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;align-self:flex-start">Explore Roles</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="card"><strong style="font-size:18px;color:var(--pr)">300K+</strong><div style="font-size:11px;color:var(--mt)">Companies</div></div>
+            <div class="card"><strong style="font-size:18px;color:var(--cy)">10K+</strong><div style="font-size:11px;color:var(--mt)">Openings</div></div>
+            <div class="card"><strong style="font-size:18px;color:var(--pr)">21M+</strong><div style="font-size:11px;color:var(--mt)">Students</div></div>
+            <div class="card"><strong style="font-size:18px;color:var(--cy)">600K+</strong><div style="font-size:11px;color:var(--mt)">Learners</div></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="card"><strong>Front-end developer</strong><div style="font-size:11px;color:var(--mt);margin-top:4px">MH Sites · India · $8,000/mo</div></div>
+          <div class="card"><strong>Flutter developer</strong><div style="font-size:11px;color:var(--mt);margin-top:4px">Egypt Web · Egypt · $7,000/mo</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>02 // Homepage — Dark Mode</span><span>Midnight Void + Neon Indigo</span></div>
+      <div class="page dark">
+        <div class="nav"><strong>⚡ Velocity</strong><div style="display:flex;gap:12px;font-size:12px;color:var(--mt)"><span style="color:var(--pr);font-weight:700">Home</span><span>Internships</span><span>Jobs</span><span>Courses</span></div><span style="background:var(--pr);color:#070714;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700">Get Started</span></div>
+        <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:12px">
+          <div class="grad"><div><span style="font-size:10px;background:rgba(255,255,255,0.2);padding:3px 8px;border-radius:999px">TRENDING</span><h3 style="margin:8px 0 6px;font-size:20px">Level up fast with high-growth internships.</h3></div><span style="background:#fff;color:#4f46e5;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;align-self:flex-start">Explore Roles</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="card"><strong style="font-size:18px;color:var(--pr)">300K+</strong><div style="font-size:11px;color:var(--mt)">Companies</div></div>
+            <div class="card"><strong style="font-size:18px;color:var(--cy)">10K+</strong><div style="font-size:11px;color:var(--mt)">Openings</div></div>
+            <div class="card"><strong style="font-size:18px;color:var(--pr)">21M+</strong><div style="font-size:11px;color:var(--mt)">Students</div></div>
+            <div class="card"><strong style="font-size:18px;color:var(--cy)">600K+</strong><div style="font-size:11px;color:var(--mt)">Learners</div></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="card"><strong>Front-end developer</strong><div style="font-size:11px;color:var(--mt);margin-top:4px">MH Sites · India · $8,000/mo</div></div>
+          <div class="card"><strong>Flutter developer</strong><div style="font-size:11px;color:var(--mt);margin-top:4px">Egypt Web · Egypt · $7,000/mo</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>03 // Jobs Directory — Light Mode</span><span>Horizontal Filter Pills</span></div>
+      <div class="page light">
+        <div class="card" style="margin-bottom:12px;display:flex;gap:8px;align-items:center">
+          <input style="flex:1;padding:7px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:12px" value="Search React, Flutter, Location..." readonly />
+          <span style="background:var(--pr);color:#fff;padding:7px 14px;border-radius:999px;font-size:11px;font-weight:700">Search</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="card"><span style="font-size:10px;color:var(--cy);font-weight:700">FRESHER JOB</span><h4 style="margin:6px 0">Flutter — Egypt Web</h4><div style="font-size:11px;color:var(--mt)">Egypt · $5,000-$7,500/mo</div></div>
+          <div class="card"><span style="font-size:10px;color:var(--cy);font-weight:700">FRESHER JOB</span><h4 style="margin:6px 0">Web Developer — Softic</h4><div style="font-size:11px;color:var(--mt)">USA · $4,000-$6,000/mo</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame">
+      <div class="chrome"><span>04 // Jobs Directory — Dark Mode</span><span>Horizontal Filter Pills</span></div>
+      <div class="page dark">
+        <div class="card" style="margin-bottom:12px;display:flex;gap:8px;align-items:center">
+          <input style="flex:1;padding:7px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:12px" value="Search React, Flutter, Location..." readonly />
+          <span style="background:var(--pr);color:#070714;padding:7px 14px;border-radius:999px;font-size:11px;font-weight:700">Search</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="card"><span style="font-size:10px;color:var(--cy);font-weight:700">FRESHER JOB</span><h4 style="margin:6px 0">Flutter — Egypt Web</h4><div style="font-size:11px;color:var(--mt)">Egypt · $5,000-$7,500/mo</div></div>
+          <div class="card"><span style="font-size:10px;color:var(--cy);font-weight:700">FRESHER JOB</span><h4 style="margin:6px 0">Web Developer — Softic</h4><div style="font-size:11px;color:var(--mt)">USA · $4,000-$6,000/mo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

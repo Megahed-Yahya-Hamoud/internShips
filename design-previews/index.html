@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internships — 4 Visual Design Concepts Preview (Light &amp; Dark)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.45;
+    }
+
+    /* Top Control Bar */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .studio-title h1 { margin: 0; font-size: 18px; font-weight: 700; }
+    .studio-title p { margin: 2px 0 0; font-size: 12px; color: #94a3b8; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .seg-group {
+      display: inline-flex;
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    /* Showcase Grid */
+    .gallery {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .concept-block {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .concept-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .concept-header h2 { margin: 0; font-size: 22px; }
+    .concept-header p { margin: 6px 0 0; color: #cbd5e1; max-width: 720px; font-size: 14px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+    }
+
+    .preview-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1120px) {
+      .preview-pair { grid-template-columns: 1fr; }
+    }
+
+    .browser-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+    }
+    .browser-chrome {
+      background: #0b1120;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: #475569; display: inline-block; }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #22c55e; }
+
+    .screen {
+      padding: 20px;
+      min-height: 490px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* =======================================================
+       CONCEPT 1: NORDIC SLATE (Modern Minimal SaaS)
+    ======================================================= */
+    .c1.light {
+      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --primary: #2563eb; --primary-soft: #eff6ff;
+      --badge-bg: #dcfce7; --badge-fg: #166534;
+    }
+    .c1.dark {
+      --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #1f2937;
+      --text: #f1f5f9; --muted: #94a3b8; --primary: #38bdf8; --primary-soft: rgba(56,189,248,0.14);
+      --badge-bg: rgba(34,197,94,0.16); --badge-fg: #4ade80;
+    }
+    .c1 { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .c1-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .c1-brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .c1-links { display: flex; gap: 14px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .c1-links span.act { color: var(--primary); }
+    .c1-actions { display: flex; gap: 8px; align-items: center; font-size: 11px; }
+    .c1-pill { padding: 5px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .c1-btn { padding: 6px 12px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: 600; border: 0; font-size: 11px; }
+    .c1.dark .c1-btn { color: #0b1120; }
+
+    .c1-hero { padding: 20px 8px 18px; text-align: left; }
+    .c1-hero h3 { margin: 0; font-size: 26px; letter-spacing: -0.03em; line-height: 1.15; }
+    .c1-hero p { margin: 8px 0 14px; color: var(--muted); font-size: 13px; max-width: 460px; }
+    .c1-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .c1-chip { padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .c1-chip.act { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .c1-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .c1-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .c1-badge { align-self: flex-start; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-fg); }
+    .c1-card h4 { margin: 0; font-size: 14px; }
+    .c1-meta { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+    .c1-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--primary); }
+
+    .c1-inner { display: grid; grid-template-columns: 165px 1fr; gap: 14px; }
+    .c1-filter { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .c1-input { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 11px; margin-top: 4px; margin-bottom: 10px; }
+
+    /* =======================================================
+       CONCEPT 2: EXECUTIVE MERIDIAN (Premium Corporate Authority)
+    ======================================================= */
+    .c2.light {
+      --bg: #faf9f6; --surface: #ffffff; --surface-2: #f1f5f9; --border: #e5e7eb;
+      --text: #0f2942; --muted: #52657a; --primary: #0f2942; --accent: #0d9488; --gold: #b45309; --gold-bg: #fef3c7;
+    }
+    .c2.dark {
+      --bg: #07131f; --surface: #0d1e30; --surface-2: #142b44; --border: #1e3a5f;
+      --text: #f0f6fc; --muted: #93adc6; --primary: #2dd4bf; --accent: #38bdf8; --gold: #fbbf24; --gold-bg: rgba(251,191,36,0.14);
+    }
+    .c2 { background: var(--bg); color: var(--text); font-family: 'DM Sans', 'Inter', sans-serif; }
+    .c2-topstrip {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+      display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .c2-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .c2-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; align-items: stretch; margin-bottom: 16px; }
+    .c2-hero-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px;
+      border-left: 4px solid var(--accent);
+    }
+    .c2-spotlight {
+      background: linear-gradient(135deg, #0f2942 0%, #164e63 100%);
+      color: #ffffff; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .c2.dark .c2-spotlight { background: linear-gradient(135deg, #0f2942 0%, #115e59 100%); border: 1px solid var(--border); }
+    .c2-tabs { display: flex; gap: 12px; border-bottom: 2px solid var(--border); margin-bottom: 12px; font-size: 12px; font-weight: 700; }
+    .c2-tabs span { padding-bottom: 6px; color: var(--muted); }
+    .c2-tabs span.act { color: var(--accent); border-bottom: 2px solid var(--accent); margin-bottom: -2px; }
+    .c2-row-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .c2-gold { background: var(--gold-bg); color: var(--gold); padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+
+    /* =======================================================
+       CONCEPT 3: LAUNCHPAD STUDIO (Editorial Sidebar Rail)
+    ======================================================= */
+    .c3.light {
+      --bg: #fbf8f3; --surface: #ffffff; --rail: #f3ede2; --border: #e6dfd3;
+      --text: #18181b; --muted: #6b665e; --primary: #e05a47; --sage: #2e6f5e; --sage-bg: #e7f3ef;
+    }
+    .c3.dark {
+      --bg: #141210; --surface: #1e1b18; --rail: #191614; --border: #2e2924;
+      --text: #f5f0e8; --muted: #a89f93; --primary: #f27a66; --sage: #4ade80; --sage-bg: rgba(74,222,128,0.14);
+    }
+    .c3 { background: var(--bg); color: var(--text); padding: 0 !important; display: grid; grid-template-columns: 150px 1fr; }
+    .c3-rail {
+      background: var(--rail); border-right: 1px solid var(--border); padding: 16px 12px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .c3-rail-item {
+      padding: 7px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .c3-rail-item.act { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .c3-main { padding: 18px; }
+    .c3-serif { font-family: 'Instrument Serif', Georgia, serif; font-size: 32px; line-height: 1.05; margin: 0 0 8px; font-weight: 400; }
+    .c3-bento { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-top: 14px; }
+    .c3-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .c3-cta { background: var(--primary); color: #fff; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 11px; font-weight: 700; }
+
+    /* =======================================================
+       CONCEPT 4: VELOCITY PULSE (Bold Bento & Gradient Tech)
+    ======================================================= */
+    .c4.light {
+      --bg: #f3f4fa; --surface: #ffffff; --glass: rgba(255,255,255,0.85); --border: #e0e4f2;
+      --text: #111026; --muted: #5c5a7a; --primary: #4f46e5; --cyan: #06b6d4;
+    }
+    .c4.dark {
+      --bg: #070714; --surface: #101024; --glass: rgba(16,16,36,0.8); --border: rgba(129,140,248,0.22);
+      --text: #eef2ff; --muted: #9ca3cf; --primary: #818cf8; --cyan: #22d3ee;
+    }
+    .c4 { background: var(--bg); color: var(--text); font-family: 'Space Grotesk', 'Inter', sans-serif; }
+    .c4-nav {
+      background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--border);
+      border-radius: 999px; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+    .c4-grad-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      color: #ffffff; border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .c4-bento { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .c4-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .c4-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .c4-pillbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .c4-pill { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 11px; font-weight: 600; }
+    .c4-pill.act { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .c4.dark .c4-pill.act { color: #070714; }
+  </style>
+</head>
+<body>
+  <div class="studio-bar">
+    <div class="studio-title">
+      <h1>Internships — Visual Redesign Concepts (Phase 2 Preview)</h1>
+      <p>Compare all 4 directions across Light Mode, Dark Mode, Homepage, and Inner Pages before selecting one.</p>
+    </div>
+    <div class="controls">
+      <div class="seg-group" role="group" aria-label="Theme mode toggle">
+        <button class="seg-btn active" id="mode-both">Side-by-Side (Light + Dark)</button>
+        <button class="seg-btn" id="mode-light">Light Mode Only</button>
+        <button class="seg-btn" id="mode-dark">Dark Mode Only</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="View page toggle">
+        <button class="seg-btn active" id="view-home">Homepage View</button>
+        <button class="seg-btn" id="view-inner">Inner Page View</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery">
+
+    <!-- CONCEPT 1 -->
+    <article class="concept-block">
+      <div class="concept-header">
+        <div>
+          <h2>Concept 1 — Nordic Slate <span style="font-size:13px; color:#60a5fa; font-weight:600;">(Modern Minimal SaaS)</span></h2>
+          <p>Ultra-clean SaaS clarity inspired by Linear &amp; Vercel. Single-row sticky header with command search, generous whitespace, hairline borders, cobalt-blue light accents, and electric-sky dark mode.</p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Top Sticky Bar</span>
+          <span class="tag">Plus Jakarta Sans</span>
+          <span class="tag">Left Filter Rail</span>
+          <span class="tag">Cobalt / Sky Blue</span>
+        </div>
+      </div>
+      <div class="preview-pair" id="pair-1"></div>
+    </article>
+
+    <!-- CONCEPT 2 -->
+    <article class="concept-block">
+      <div class="concept-header">
+        <div>
+          <h2>Concept 2 — Executive Meridian <span style="font-size:13px; color:#2dd4bf; font-weight:600;">(Premium Career Authority)</span></h2>
+          <p>Structured, trust-first career portal inspired by LinkedIn Talent &amp; Stripe Docs. Two-tier header, split hero with a featured opportunity card, tabbed discovery, and warm ivory / obsidian-navy themes.</p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">2-Tier Header</span>
+          <span class="tag">DM Sans + Inter</span>
+          <span class="tag">Split Hero + Spotlight</span>
+          <span class="tag">Navy + Teal + Gold</span>
+        </div>
+      </div>
+      <div class="preview-pair" id="pair-2"></div>
+    </article>
+
+    <!-- CONCEPT 3 -->
+    <article class="concept-block">
+      <div class="concept-header">
+        <div>
+          <h2>Concept 3 — Launchpad Studio <span style="font-size:13px; color:#fb7185; font-weight:600;">(Editorial Workspace)</span></h2>
+          <p>Distinctive left navigation rail paired with editorial serif headlines and warm paper / espresso surfaces. Feels like a curated career publication combined with an application workspace.</p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Left Sidebar Rail</span>
+          <span class="tag">Instrument Serif + Inter</span>
+          <span class="tag">Editorial Bento</span>
+          <span class="tag">Warm Paper / Espresso</span>
+        </div>
+      </div>
+      <div class="preview-pair" id="pair-3"></div>
+    </article>
+
+    <!-- CONCEPT 4 -->
+    <article class="concept-block">
+      <div class="concept-header">
+        <div>
+          <h2>Concept 4 — Velocity Pulse <span style="font-size:13px; color:#a78bfa; font-weight:600;">(Bold Contemporary Bento)</span></h2>
+          <p>High-energy tech startup aesthetic with a floating glassmorphic pill navbar, gradient Placement Guarantee spotlight, horizontal filter pills on inner pages, and midnight-indigo dark theme.</p>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Floating Glass Navbar</span>
+          <span class="tag">Space Grotesk</span>
+          <span class="tag">Horizontal Filter Pills</span>
+          <span class="tag">Indigo / Cyan</span>
+        </div>
+      </div>
+      <div class="preview-pair" id="pair-4"></div>
+    </article>
+
+  </div>
+
+  <script>
+    let themeView = "both"; // both | light | dark
+    let pageView = "home";  // home | inner
+
+    function renderConcept1(mode) {
+      if (pageView === "home") {
+        return `
+          <div class="screen c1 ${mode}">
+            <div class="c1-nav">
+              <div class="c1-brand"><span style="color:var(--primary)">●</span> Internships</div>
+              <div class="c1-links"><span class="act">Home</span><span>Internships</span><span>Jobs</span><span>Courses</span></div>
+              <div class="c1-actions">
+                <span class="c1-pill">Search ⌘K</span>
+                <span class="c1-pill">${mode === "light" ? "🌙" : "☀️"}</span>
+                <button class="c1-btn">Register</button>
+              </div>
+            </div>
+            <div class="c1-hero">
+              <h3>Launch your tech career with verified internships &amp; courses.</h3>
+              <p>Explore 25+ active internships, 25+ fresher roles, and 9 certified training tracks from hiring partners.</p>
+              <div class="c1-chips">
+                <span class="c1-chip act">All Categories</span>
+                <span class="c1-chip">Big brands</span>
+                <span class="c1-chip">Work from home</span>
+                <span class="c1-chip">Design</span>
+                <span class="c1-chip">Part-time</span>
+              </div>
+            </div>
+            <div class="c1-grid">
+              <div class="c1-card">
+                <span class="c1-badge">Actively Hiring</span>
+                <h4>Front-end Developer</h4>
+                <div class="c1-meta"><span>MH Sites · India</span><span>3 Months · $8,000/mo</span></div>
+                <div class="c1-foot"><span>Internship</span><span>View →</span></div>
+              </div>
+              <div class="c1-card">
+                <span class="c1-badge">Actively Hiring</span>
+                <h4>Flutter Developer</h4>
+                <div class="c1-meta"><span>Egypt Web · Egypt</span><span>5 Months · $7,000/mo</span></div>
+                <div class="c1-foot"><span>Internship</span><span>View →</span></div>
+              </div>
+              <div class="c1-card">
+                <span class="c1-badge" style="background:var(--primary-soft);color:var(--primary)">4.5 ★ Rating</span>
+                <h4>Full Stack Placement</h4>
+                <div class="c1-meta"><span>6 Months · $15k Stipend</span><span>Guaranteed Placement</span></div>
+                <div class="c1-foot"><span>Course</span><span>Explore →</span></div>
+              </div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="screen c1 ${mode}">
+          <div class="c1-nav">
+            <div class="c1-brand"><span style="color:var(--primary)">●</span> Internships</div>
+            <div class="c1-links"><span>Home</span><span class="act">Internships</span><span>Jobs</span><span>Courses</span></div>
+            <div class="c1-actions"><span class="c1-pill">${mode === "light" ? "🌙" : "☀️"}</span><button class="c1-btn">Account</button></div>
+          </div>
+          <div class="c1-inner">
+            <div class="c1-filter">
+              <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Filter Opportunities</div>
+              <label style="font-size:10px;color:var(--muted)">Skill / Role</label>
+              <input class="c1-input" value="Front-end developer" readonly />
+              <label style="font-size:10px;color:var(--muted)">Location</label>
+              <input class="c1-input" value="Egypt" readonly />
+              <label style="font-size:10px;color:var(--muted)">Min Salary ($)</label>
+              <input class="c1-input" value="5000" readonly />
+              <button class="c1-btn" style="width:100%;">Apply Filters</button>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <strong style="font-size:14px;">25 Internships Available</strong>
+                <span style="font-size:11px;color:var(--muted)">Showing verified results</span>
+              </div>
+              <div class="c1-card" style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div><span class="c1-badge">Actively Hiring</span><h4 style="margin-top:6px;">Front-end developer — MH Sites</h4></div>
+                  <strong style="font-size:13px;color:var(--primary)">$8,000/mo</strong>
+                </div>
+                <div class="c1-meta" style="flex-direction:row;gap:14px;"><span>📍 India</span><span>⏱ 3 Months</span><span>🕒 3 weeks ago</span></div>
+              </div>
+              <div class="c1-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div><span class="c1-badge">Actively Hiring</span><h4 style="margin-top:6px;">Full-stack developer — Softic</h4></div>
+                  <strong style="font-size:13px;color:var(--primary)">$8,000/mo</strong>
+                </div>
+                <div class="c1-meta" style="flex-direction:row;gap:14px;"><span>📍 Egypt</span><span>⏱ 5 Months</span><span>🕒 5 weeks ago</span></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderConcept2(mode) {
+      if (pageView === "home") {
+        return `
+          <div class="screen c2 ${mode}">
+            <div class="c2-topstrip">
+              <span>300K+ Hiring Partners · 21M+ Active Students</span>
+              <span>Theme: ${mode === "light" ? "Light ☀️" : "Dark 🌙"} · EN</span>
+            </div>
+            <div class="c2-nav">
+              <strong style="font-size:16px;letter-spacing:-0.02em;">INTERNSHIPS<span style="color:var(--accent)">.</span></strong>
+              <div style="display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:600;">
+                <span style="color:var(--text)">Discover</span><span>Internships</span><span>Fresher Jobs</span><span>Courses</span>
+              </div>
+              <button style="background:var(--accent);color:#fff;border:0;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700;">Sign In</button>
+            </div>
+            <div class="c2-split">
+              <div class="c2-hero-box">
+                <span class="c2-gold">CAREER LAUNCH PLATFORM</span>
+                <h3 style="margin:8px 0 6px;font-size:21px;">Make your career a reality with vetted roles.</h3>
+                <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">Direct access to paid internships, entry-level engineering jobs, and placement-guaranteed training.</p>
+                <div style="display:flex;gap:8px;">
+                  <button style="background:var(--primary);color:${mode==="light"?"#fff":"#07131f"};border:0;padding:7px 12px;border-radius:6px;font-size:11px;font-weight:700;">Browse Internships</button>
+                  <button style="background:transparent;color:var(--text);border:1px solid var(--border);padding:7px 12px;border-radius:6px;font-size:11px;font-weight:600;">Explore Courses</button>
+                </div>
+              </div>
+              <div class="c2-spotlight">
+                <div>
+                  <span style="font-size:10px;opacity:0.8;letter-spacing:0.06em;">FEATURED PLACEMENT TRACK</span>
+                  <h4 style="margin:6px 0 4px;font-size:16px;">Full Stack Development</h4>
+                  <p style="margin:0;font-size:12px;opacity:0.85;">6 months · Confirmed $15,000 stipend · 100% refund guarantee</p>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;">
+                  <span>1.08L+ internships</span>
+                  <span style="background:rgba(255,255,255,0.2);padding:4px 9px;border-radius:5px;font-weight:700;">View Program →</span>
+                </div>
+              </div>
+            </div>
+            <div class="c2-tabs"><span class="act">Latest Internships</span><span>Fresher Jobs</span><span>Certification Courses</span></div>
+            <div class="c2-row-card">
+              <div><strong style="font-size:13px;">Web developer · Softic for Programming</strong><div style="font-size:11px;color:var(--muted)">USA · 6 Months · Html, CSS, JS, MySQL</div></div>
+              <strong style="font-size:12px;color:var(--accent)">$4,000/mo</strong>
+            </div>
+            <div class="c2-row-card">
+              <div><strong style="font-size:13px;">Back-end developer · Elmansoura</strong><div style="font-size:11px;color:var(--muted)">Germany · 3 Months · Node.js, MongoDB</div></div>
+              <strong style="font-size:12px;color:var(--accent)">$5,000/mo</strong>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="screen c2 ${mode}">
+          <div class="c2-topstrip"><span>← Back to Internships Directory</span><span>ID #1 · Big brands</span></div>
+          <div class="c2-hero-box" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div>
+                <span class="c2-gold">ACTIVELY HIRING</span>
+                <h3 style="margin:6px 0 2px;font-size:20px;">Front-end developer</h3>
+                <div style="font-size:12px;color:var(--muted);">MH Sites · India · Posted 3 weeks ago</div>
+              </div>
+              <button style="background:var(--accent);color:#fff;border:0;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;">Apply Now</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;">
+              <div><span style="color:var(--muted)">START DATE</span><br/><strong>Immediately</strong></div>
+              <div><span style="color:var(--muted)">DURATION</span><br/><strong>3 Months</strong></div>
+              <div><span style="color:var(--muted)">STIPEND</span><br/><strong>$8,000 /month</strong></div>
+            </div>
+          </div>
+          <div class="c2-row-card" style="display:block;">
+            <strong style="font-size:13px;">Skills Required</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+              <span class="c2-gold">Html</span><span class="c2-gold">CSS</span><span class="c2-gold">JS</span><span class="c2-gold">BootStrap</span><span class="c2-gold">GitHub</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin:10px 0 0;">Build industrial web interfaces, mentor engineering projects, and collaborate with cross-functional teams.</p>
+          </div>
+        </div>`;
+    }
+
+    function renderConcept3(mode) {
+      if (pageView === "home") {
+        return `
+          <div class="screen c3 ${mode}">
+            <div class="c3-rail">
+              <div style="font-weight:700;font-size:14px;margin-bottom:10px;">Launchpad.</div>
+              <div class="c3-rail-item act">Overview</div>
+              <div class="c3-rail-item">Internships</div>
+              <div class="c3-rail-item">Fresher Jobs</div>
+              <div class="c3-rail-item">Courses</div>
+              <div class="c3-rail-item">Guarantee</div>
+              <div style="margin-top:auto;font-size:11px;color:var(--muted);">Mode: ${mode === "light" ? "Paper" : "Espresso"}</div>
+            </div>
+            <div class="c3-main">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <span style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Curated Career Issue · 2026</span>
+                <button class="c3-cta">Join Free</button>
+              </div>
+              <h3 class="c3-serif">Where ambitious students meet remarkable teams.</h3>
+              <p style="margin:0;font-size:12px;color:var(--muted);">Handpicked internships, entry roles, and skill certifications in one calm workspace.</p>
+              <div class="c3-bento">
+                <div class="c3-card" style="background:var(--sage-bg);border-color:transparent;">
+                  <span style="font-size:10px;font-weight:700;color:var(--sage);">PLACEMENT GUARANTEE</span>
+                  <h4 style="margin:8px 0 4px;font-size:16px;">Data Science &amp; Full Stack</h4>
+                  <p style="font-size:12px;color:var(--muted);margin:0 0 12px;">6 months · 100% refund if not hired</p>
+                  <strong style="font-size:12px;color:var(--sage);">Explore Track →</strong>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div class="c3-card">
+                    <div style="font-size:10px;color:var(--primary);font-weight:700;">INTERNSHIP</div>
+                    <strong style="font-size:13px;">Flutter · Egypt Web</strong>
+                    <div style="font-size:11px;color:var(--muted)">Egypt · $7,000/mo</div>
+                  </div>
+                  <div class="c3-card">
+                    <div style="font-size:10px;color:var(--primary);font-weight:700;">CERTIFICATION</div>
+                    <strong style="font-size:13px;">Programming with Python</strong>
+                    <div style="font-size:11px;color:var(--muted)">6 Weeks · ★ 4.1 (73k learners)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="screen c3 ${mode}">
+          <div class="c3-rail">
+            <div style="font-weight:700;font-size:14px;margin-bottom:10px;">Launchpad.</div>
+            <div class="c3-rail-item">Overview</div>
+            <div class="c3-rail-item">Internships</div>
+            <div class="c3-rail-item">Fresher Jobs</div>
+            <div class="c3-rail-item act">Courses</div>
+          </div>
+          <div class="c3-main">
+            <h3 class="c3-serif" style="font-size:26px;">Certified Online Trainings</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">9 structured courses · 4-8 weeks · Placement assistance included</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="c3-card">
+                <span style="font-size:10px;color:var(--sage);font-weight:700;">8 WEEKS · ★ 4.1</span>
+                <h4 style="margin:4px 0;font-size:14px;">Web Development</h4>
+                <div style="font-size:11px;color:var(--muted);">91,500 learners enrolled</div>
+              </div>
+              <div class="c3-card">
+                <span style="font-size:10px;color:var(--sage);font-weight:700;">6 WEEKS · ★ 4.5</span>
+                <h4 style="margin:4px 0;font-size:14px;">Machine Learning</h4>
+                <div style="font-size:11px;color:var(--muted);">28,865 learners enrolled</div>
+              </div>
+              <div class="c3-card">
+                <span style="font-size:10px;color:var(--sage);font-weight:700;">9 WEEKS · ★ 4.4</span>
+                <h4 style="margin:4px 0;font-size:14px;">Data Science</h4>
+                <div style="font-size:11px;color:var(--muted);">30,900 learners enrolled</div>
+              </div>
+              <div class="c3-card">
+                <span style="font-size:10px;color:var(--sage);font-weight:700;">6 WEEKS · ★ 4.4</span>
+                <h4 style="margin:4px 0;font-size:14px;">Android App Developer</h4>
+                <div style="font-size:11px;color:var(--muted);">28,900 learners enrolled</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderConcept4(mode) {
+      if (pageView === "home") {
+        return `
+          <div class="screen c4 ${mode}">
+            <div class="c4-nav">
+              <strong style="font-size:14px;">⚡ Velocity</strong>
+              <div style="display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:600;">
+                <span style="color:var(--primary)">Home</span><span>Internships</span><span>Jobs</span><span>Courses</span>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span style="font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--border);">${mode === "light" ? "🌙" : "☀️"}</span>
+                <span style="background:var(--primary);color:${mode==="light"?"#fff":"#070714"};padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;">Get Started</span>
+              </div>
+            </div>
+            <div class="c4-bento">
+              <div class="c4-grad-card">
+                <div>
+                  <span style="font-size:10px;background:rgba(255,255,255,0.2);padding:3px 8px;border-radius:999px;font-weight:700;">TRENDING ON INTERNSHIPS</span>
+                  <h3 style="margin:10px 0 6px;font-size:21px;">Level up fast with high-growth internships &amp; placement courses.</h3>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px;">
+                  <span style="background:#fff;color:#4f46e5;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;">Explore Roles</span>
+                  <span style="background:rgba(255,255,255,0.18);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;">Courses</span>
+                </div>
+              </div>
+              <div class="c4-stat-grid">
+                <div class="c4-card"><strong style="font-size:19px;color:var(--primary)">300K+</strong><div style="font-size:11px;color:var(--muted)">Hiring Companies</div></div>
+                <div class="c4-card"><strong style="font-size:19px;color:var(--cyan)">10K+</strong><div style="font-size:11px;color:var(--muted)">Daily Openings</div></div>
+                <div class="c4-card"><strong style="font-size:19px;color:var(--primary)">21M+</strong><div style="font-size:11px;color:var(--muted)">Active Students</div></div>
+                <div class="c4-card"><strong style="font-size:19px;color:var(--cyan)">600K+</strong><div style="font-size:11px;color:var(--muted)">Course Learners</div></div>
+              </div>
+            </div>
+            <div class="c4-pillbar">
+              <span class="c4-pill act">🔥 All</span><span class="c4-pill">Big brands</span><span class="c4-pill">Work from home</span><span class="c4-pill">Design</span><span class="c4-pill">Media</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="c4-card">
+                <div style="display:flex;justify-content:space-between;"><strong>Front-end developer</strong><span style="color:var(--cyan);font-size:12px;font-weight:700;">$8,000/mo</span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;">MH Sites · India · 3 Months</div>
+              </div>
+              <div class="c4-card">
+                <div style="display:flex;justify-content:space-between;"><strong>Flutter developer</strong><span style="color:var(--cyan);font-size:12px;font-weight:700;">$7,000/mo</span></div>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;">Egypt Web · Egypt · 5 Months</div>
+              </div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="screen c4 ${mode}">
+          <div class="c4-nav">
+            <strong style="font-size:14px;">⚡ Velocity</strong>
+            <div style="display:flex;gap:12px;font-size:11px;color:var(--muted);font-weight:600;">
+              <span>Home</span><span>Internships</span><span style="color:var(--primary)">Jobs</span><span>Courses</span>
+            </div>
+            <span style="background:var(--primary);color:${mode==="light"?"#fff":"#070714"};padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;">Sign In</span>
+          </div>
+          <div class="c4-card" style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input style="flex:1;min-width:120px;padding:7px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:11px;" value="Keyword: React / Flutter" readonly />
+            <input style="width:110px;padding:7px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:11px;" value="Egypt" readonly />
+            <span style="background:var(--primary);color:${mode==="light"?"#fff":"#070714"};padding:7px 14px;border-radius:999px;font-size:11px;font-weight:700;">Search</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="c4-card">
+              <span style="font-size:10px;color:var(--cyan);font-weight:700;">FRESHER JOB · BIG BRANDS</span>
+              <h4 style="margin:6px 0 4px;font-size:14px;">Flutter Engineer — Egypt Web</h4>
+              <div style="font-size:11px;color:var(--muted);">Egypt · 0-1 yrs · $5,000 - $7,500/mo</div>
+              <div style="margin-top:10px;font-size:11px;font-weight:700;color:var(--primary);">View Job Details →</div>
+            </div>
+            <div class="c4-card">
+              <span style="font-size:10px;color:var(--cyan);font-weight:700;">FRESHER JOB · BIG BRANDS</span>
+              <h4 style="margin:6px 0 4px;font-size:14px;">Web Developer — Softic</h4>
+              <div style="font-size:11px;color:var(--muted);">USA · Fresher · $4,000 - $6,000/mo</div>
+              <div style="margin-top:10px;font-size:11px;font-weight:700;color:var(--primary);">View Job Details →</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderAll() {
+      const renderers = [
+        { id: "pair-1", fn: renderConcept1 },
+        { id: "pair-2", fn: renderConcept2 },
+        { id: "pair-3", fn: renderConcept3 },
+        { id: "pair-4", fn: renderConcept4 },
+      ];
+      const pageLabel = pageView === "home" ? "Homepage" : "Inner Page";
+
+      renderers.forEach(({ id, fn }) => {
+        const el = document.getElementById(id);
+        el.style.gridTemplateColumns = themeView === "both" ? "" : "1fr";
+        const blocks = [];
+        if (themeView === "both" || themeView === "light") {
+          blocks.push(`
+            <div class="browser-frame">
+              <div class="browser-chrome">
+                <div class="dots"><span></span><span></span><span></span></div>
+                <span>☀️ Light Mode — ${pageLabel}</span>
+              </div>
+              ${fn("light")}
+            </div>
+          `);
+        }
+        if (themeView === "both" || themeView === "dark") {
+          blocks.push(`
+            <div class="browser-frame">
+              <div class="browser-chrome">
+                <div class="dots"><span></span><span></span><span></span></div>
+                <span>🌙 Dark Mode — ${pageLabel}</span>
+              </div>
+              ${fn("dark")}
+            </div>
+          `);
+        }
+        el.innerHTML = blocks.join("");
+      });
+    }
+
+    document.getElementById("mode-both").addEventListener("click", () => setThemeView("both", "mode-both"));
+    document.getElementById("mode-light").addEventListener("click", () => setThemeView("light", "mode-light"));
+    document.getElementById("mode-dark").addEventListener("click", () => setThemeView("dark", "mode-dark"));
+    document.getElementById("view-home").addEventListener("click", () => setPageView("home", "view-home"));
+    document.getElementById("view-inner").addEventListener("click", () => setPageView("inner", "view-inner"));
+
+    function setThemeView(v, btnId) {
+      themeView = v;
+      ["mode-both", "mode-light", "mode-dark"].forEach(id => document.getElementById(id).classList.toggle("active", id === btnId));
+      renderAll();
+    }
+    function setPageView(v, btnId) {
+      pageView = v;
+      ["view-home", "view-inner"].forEach(id => document.getElementById(id).classList.toggle("active", id === btnId));
+      renderAll();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
