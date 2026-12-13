@@ -1,6 +1,7 @@
 import { Accordion, Container, Grid, Skeleton, Title } from "@mantine/core";
 import { Link } from "@mongez/react-router";
 import { getCourses } from "apps/front-office/Courses/services/courses.service";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import {
   EmptyState,
   ErrorState,
@@ -54,7 +55,7 @@ function CourseGridCard({ item }: { item: Course }) {
             borderRadius: "10px",
           }}>
           <div>
-            <img
+            <SafeImage
               className={classes.image}
               src={item.img}
               alt={item.title}

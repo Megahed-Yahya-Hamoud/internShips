@@ -2,6 +2,7 @@ import { Carousel } from "@mantine/carousel";
 import { Skeleton } from "@mantine/core";
 import { Link } from "@mongez/react-router";
 import { getCourses } from "apps/front-office/Courses/services/courses.service";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import { ErrorState } from "apps/front-office/design-system/components/StateFeedback/StateFeedback";
 import URLS from "apps/front-office/utils/urls";
 import { useAsyncResource } from "shared/hooks/useAsyncResource";
@@ -42,25 +43,24 @@ export default function LestCourses() {
         <Carousel
           controlsOffset="xs"
           controlSize={40}
-          height={400}
-          style={{ margin: "0px 0px", padding: "0px 40px" }}
+          className={classes.carousel}
           slideSize={{ base: "100%", sm: "50%", md: "33.333333%" }}
-          slideGap={{ base: 0, sm: "md" }}
+          slideGap={{ base: 12, sm: 16, md: 20 }}
           loop
           align="start">
           {courses.map(course => (
-            <Carousel.Slide key={course.id} style={{ padding: "0px 20px" }}>
+            <Carousel.Slide key={course.id} className={classes.cardSlide}>
               <Link
                 to={URLS.viewCourse(course)}
                 style={{
                   textDecoration: "none",
+                  display: "flex",
+                  width: "100%",
                 }}>
                 <div className={classes.slide}>
-                  <img
+                  <SafeImage
                     src={course.img}
                     alt={course.title}
-                    width={"100%"}
-                    height={"150px"}
                     loading="lazy"
                     className={classes.img}
                   />
@@ -116,21 +116,23 @@ export default function LestCourses() {
               </Link>
             </Carousel.Slide>
           ))}
-          <Carousel.Slide className={classes.linkMore}>
-            <Link
-              to={URLS.courses}
-              style={{
-                width: "100%",
-                textDecoration: "none",
-                textAlign: "start",
-              }}>
-              <div>
-                <p className={classes.titleLinkMore}>
-                  Learn in-demand skills and get certified
-                </p>
-                <p className={classes.viewAll}>View all</p>
-              </div>
-            </Link>
+          <Carousel.Slide className={classes.cardSlide}>
+            <div className={classes.linkMore}>
+              <Link
+                to={URLS.courses}
+                style={{
+                  width: "100%",
+                  textDecoration: "none",
+                  textAlign: "start",
+                }}>
+                <div>
+                  <p className={classes.titleLinkMore}>
+                    Learn in-demand skills and get certified
+                  </p>
+                  <p className={classes.viewAll}>View all</p>
+                </div>
+              </Link>
+            </div>
           </Carousel.Slide>
         </Carousel>
       )}

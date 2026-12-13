@@ -1,5 +1,6 @@
 import { Grid } from "@mantine/core";
 import { Link } from "@mongez/react-router";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import URLS from "apps/front-office/utils/urls";
 import classes from "./Footer.module.css";
 
@@ -17,7 +18,7 @@ export default function Footer() {
           <div>
             <div className={classes.upImage}>
               <Link to={URLS.home} aria-label="Internships Home">
-                <img
+                <SafeImage
                   alt="Internships"
                   className={classes.imageFooter}
                   loading="lazy"

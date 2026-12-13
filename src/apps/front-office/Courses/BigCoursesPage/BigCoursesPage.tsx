@@ -4,6 +4,7 @@ import { navigateTo } from "@mongez/react-router";
 import { getBigCourseById } from "apps/front-office/Courses/services/courses.service";
 import { useAuth } from "apps/front-office/account/atoms/auth-atom";
 import CompaniesMarquee from "apps/front-office/design-system/components/CompaniesMarquee/CompaniesMarquee";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import {
   DetailSkeleton,
   ErrorState,
@@ -79,7 +80,7 @@ export default function BigCoursesPage({ params }: any) {
           </Box>
 
           <Box>
-            <img
+            <SafeImage
               src={bigCourse.img2 || bigCourse.img}
               alt={bigCourse.title}
               className={classes.styleImage2}
@@ -309,7 +310,7 @@ export default function BigCoursesPage({ params }: any) {
             </div>
           </Box>
           <Box>
-            <img
+            <SafeImage
               src="https://trainings.internshala.com/uploads/jos_common/guaranteed_placement/banner/1920/banner-1.gif"
               alt="Guaranteed placement learning illustration"
               className={classes.imageGrduation}
@@ -322,7 +323,7 @@ export default function BigCoursesPage({ params }: any) {
       <Container size={"xl"} my={50}>
         <div className={classes.containerGuaranteed}>
           <Box>
-            <img
+            <SafeImage
               src="https://trainings.internshala.com/uploads/jos_common/guaranteed_placement/banner/1920/banner-2.gif"
               alt="Placement readiness coaching illustration"
               className={classes.imageGrduation}
@@ -387,7 +388,7 @@ export default function BigCoursesPage({ params }: any) {
         <Grid>
           <Grid.Col span={{ base: 12, md: 6, lg: 3 }}>
             <Box className={classes.topCareer} px={15} py={20}>
-              <img
+              <SafeImage
                 src="https://trainings.internshala.com/cached_uploads/full-stack-web-development-specialization-v2/full-stack-developer.png"
                 alt="Full Stack Developer"
                 width={"40%"}
@@ -406,7 +407,7 @@ export default function BigCoursesPage({ params }: any) {
 
           <Grid.Col span={{ base: 12, md: 6, lg: 3 }}>
             <Box className={classes.topCareer} px={15} py={20}>
-              <img
+              <SafeImage
                 src="https://trainings.internshala.com/cached_uploads/full-stack-web-development-specialization-v2/sde.png"
                 alt="Software Development Engineer"
                 width={"40%"}
@@ -425,7 +426,7 @@ export default function BigCoursesPage({ params }: any) {
 
           <Grid.Col span={{ base: 12, md: 6, lg: 3 }}>
             <Box className={classes.topCareer} px={15} py={20}>
-              <img
+              <SafeImage
                 src="https://trainings.internshala.com/cached_uploads/full-stack-web-development-specialization-v2/frontend-developer.png"
                 alt="Front-end Developer"
                 width={"40%"}
@@ -444,7 +445,7 @@ export default function BigCoursesPage({ params }: any) {
 
           <Grid.Col span={{ base: 12, md: 6, lg: 3 }}>
             <Box className={classes.topCareer} px={15} py={20}>
-              <img
+              <SafeImage
                 src="https://trainings.internshala.com/cached_uploads/full-stack-web-development-specialization-v2/backend-developer.png"
                 alt="Back-end Developer"
                 width={"40%"}

@@ -1,4 +1,5 @@
 import { Link } from "@mongez/react-router";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import URLS from "apps/front-office/utils/urls";
 import classes from "./SeactionRegister.module.css";
 
@@ -21,7 +22,7 @@ export default function SeactionRegister() {
               target="_blank"
               rel="noopener noreferrer"
               className={classes.butGoogle}>
-              <img
+              <SafeImage
                 src="https://internshala.com/static/images/login/google_logo_24.svg"
                 alt="Google"
                 width={"24px"}

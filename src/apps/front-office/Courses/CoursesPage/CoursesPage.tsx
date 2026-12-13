@@ -1,4 +1,5 @@
 import { Grid } from "@mantine/core";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import BestStart from "../component/BestStart";
 import BigCourses from "../component/BigCourses/BigCourses";
 import CategoryCourses from "../component/CategoryCourses/CategoryCourses";
@@ -116,7 +117,7 @@ export default function CoursesPage() {
           </p>
         </div>
         <div>
-          <img
+          <SafeImage
             src="https://trainings.internshala.com/cached_uploads/homepage/media/courses_section/banners/End_Of_Season_Winter_Sale-banner-1/banner-1920.png?v=8"
             alt="Seasonal training courses banner"
             className={classes.imageSale}

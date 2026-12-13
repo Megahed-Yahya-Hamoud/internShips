@@ -74,8 +74,14 @@
   border: solid 1px #00000020;
   border-radius: 15px;
   box-shadow: 0 1px 24px rgba(136, 166, 255, 0.04);
-  margin: 10px 5px;
-  /* width: 500px; */
+  margin: 10px 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* the slide only carries the gap; the card inside stretches to equal height */
+.slide {
+  display: flex;
 }
 
 .cardCourses {

@@ -2,6 +2,7 @@ import { Box, Button, Container, Grid, GridCol, Text } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { getCourseById } from "apps/front-office/Courses/services/courses.service";
 import { useAuth } from "apps/front-office/account/atoms/auth-atom";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import {
   DetailSkeleton,
   ErrorState,
@@ -220,7 +221,7 @@ export default function CoursePage({ params }: any) {
               </Text>
             </div>
             <div className={classes.offer}>
-              <img
+              <SafeImage
                 src={image}
                 alt="1+1 offer badge"
                 width={"40px"}
@@ -333,7 +334,7 @@ export default function CoursePage({ params }: any) {
           <GridCol
             className={classes.boxImage}
             span={{ base: 12, md: 6, lg: 6 }}>
-            <img
+            <SafeImage
               src={course.img2}
               alt={`Why learn ${course.title}`}
               className={classes.imgCourse}
@@ -348,7 +349,7 @@ export default function CoursePage({ params }: any) {
           <Grid.Col
             className={classes.boxImage}
             span={{ base: 12, md: 6, lg: 6 }}>
-            <img
+            <SafeImage
               className={classes.imgCourse}
               src="https://trainings.internshala.com/cached_uploads/python/signup_page_media/illustration-images/placement.png"
               alt="Placement assistance illustration"

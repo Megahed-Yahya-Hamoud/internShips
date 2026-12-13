@@ -2,6 +2,7 @@ import { Container, Grid } from "@mantine/core";
 import { Link } from "@mongez/react-router";
 import { getJobs } from "apps/front-office/Jobs/services/jobs.service";
 import OpportunityFilter from "apps/front-office/design-system/components/OpportunityFilter/OpportunityFilter";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import {
   CardsSkeleton,
   EmptyState,
@@ -85,11 +86,12 @@ export default function JobsPage() {
                       <p className={classes.title}>{item.title}</p>
                     </div>
                     <div>
-                      <img
+                      <SafeImage
                         src={item.img}
                         alt={item.title}
                         width={"50px"}
                         height={"50px"}
+                        style={{ objectFit: "contain", flexShrink: 0 }}
                         loading="lazy"
                       />
                     </div>

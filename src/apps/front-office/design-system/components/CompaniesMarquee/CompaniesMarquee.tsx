@@ -1,3 +1,4 @@
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import Marquee from "react-fast-marquee";
 import { PARTNER_COMPANIES } from "shared/data/companies";
 
@@ -23,7 +24,7 @@ export default function CompaniesMarquee({
           <div className={trackClassName}>
             {PARTNER_COMPANIES.map(company => (
               <span key={company.name}>
-                <img
+                <SafeImage
                   src={company.image}
                   alt={company.name}
                   width={company.width}

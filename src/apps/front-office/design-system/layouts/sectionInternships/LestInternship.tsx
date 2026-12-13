@@ -3,6 +3,7 @@ import "@mantine/carousel/styles.css";
 import { Button, Skeleton, Text } from "@mantine/core";
 import { Link } from "@mongez/react-router";
 import { getInternships } from "apps/front-office/InternShips/services/internships.service";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import {
   EmptyState,
   ErrorState,
@@ -97,82 +98,124 @@ export default function LestInternship() {
       {!loading && !error && filteredInternships.length > 0 && (
         <Carousel
           containScroll={"keepSnaps"}
-          height={300}
           style={{ margin: "10px" }}
-          styles={{ container: { width: "100%" } }}
           slideSize={{ base: "100%", sm: "50%", md: "33.333333%" }}
-          slideGap={{ base: 10, sm: "md", md: "sm" }}
+          slideGap={{ base: 12, sm: 16, md: 20 }}
           align="start"
           controlSize={40}
           controlsOffset="xs">
           {filteredInternships.map(intern => (
-            <Carousel.Slide key={intern.id} className={classes.card}>
-              <Link to={URLS.viewIntern(intern)} className={classes.linkCard}>
-                <div className={classes.actively}>
-                  <i
-                    className="fa-solid fa-arrow-trend-up"
-                    style={{ color: "#3ae" }}
-                    aria-hidden="true"></i>
-                  <p className={classes.active_hiring}>Actively hiring</p>
-                </div>
-                <div className={classes.cardCourses}>
-                  <span className={classes.headingCard}>
-                    <p style={{ margin: "0px", color: "black" }}>
-                      {intern.title}
-                    </p>
-                    <Text m={0} c="rgb(0 0 0 / 57%)">
-                      {intern.hint}
-                    </Text>
-                  </span>
-                  <div>
-                    <img
-                      src={intern.img}
-                      alt={intern.title}
-                      width="50px"
-                      height="50px"
-                      loading="lazy"
-                    />
+            <Carousel.Slide key={intern.id} className={classes.slide}>
+              <div className={classes.card}>
+                <Link to={URLS.viewIntern(intern)} className={classes.linkCard}>
+                  <div className={classes.actively}>
+                    <i
+                      className="fa-solid fa-arrow-trend-up"
+                      style={{ color: "#3ae" }}
+                      aria-hidden="true"></i>
+                    <p className={classes.active_hiring}>Actively hiring</p>
                   </div>
-                </div>
-                <div>
-                  <ul
-                    style={{
-                      margin: "16px 0px 0px",
-                      listStyle: "none",
-                      textAlign: "start",
-                      padding: "0px",
-                      color: "rgb(0 0 0 / 74%)",
-                      fontSize: "14px",
-                    }}>
-                    <li>
+                  <div className={classes.cardCourses}>
+                    <span className={classes.headingCard}>
+                      <p style={{ margin: "0px", color: "black" }}>
+                        {intern.title}
+                      </p>
+                      <Text m={0} c="rgb(0 0 0 / 57%)">
+                        {intern.hint}
+                      </Text>
+                    </span>
+                    <div>
+                      <SafeImage
+                        src={intern.img}
+                        alt={intern.title}
+                        width="50px"
+                        height="50px"
+                        style={{ objectFit: "contain", flexShrink: 0 }}
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <ul
+                      style={{
+                        margin: "16px 0px 0px",
+                        listStyle: "none",
+                        textAlign: "start",
+                        padding: "0px",
+                        color: "rgb(0 0 0 / 74%)",
+                        fontSize: "14px",
+                      }}>
+                      <li>
+                        <i
+                          className="fa-solid fa-location-dot"
+                          style={{ padding: "5px 5px 10px 0px" }}
+                          aria-hidden="true"></i>
+                        {intern.country}
+                      </li>
+                      <li>
+                        <i
+                          className="fa-solid fa-dollar-sign"
+                          style={{ padding: "5px 5px 5px 0px" }}
+                          aria-hidden="true"></i>
+                        ${intern.salary} /Month
+                      </li>
+                      <li>
+                        <i
+                          className="fa-regular fa-calendar"
+                          style={{ padding: "5px 5px 5px 0px" }}
+                          aria-hidden="true"></i>
+                        {intern.time}
+                      </li>
+                    </ul>
+                    <div className={classes.linkVeiw}>
+                      <span
+                        style={{
+                          margin: "0px 0px 8px",
+                          color: "#008bdc",
+                        }}>
+                        View details
+                      </span>
                       <i
-                        className="fa-solid fa-location-dot"
-                        style={{ padding: "5px 5px 10px 0px" }}
+                        className="fa-solid fa-chevron-right"
                         aria-hidden="true"></i>
-                      {intern.country}
-                    </li>
-                    <li>
-                      <i
-                        className="fa-solid fa-dollar-sign"
-                        style={{ padding: "5px 5px 5px 0px" }}
-                        aria-hidden="true"></i>
-                      ${intern.salary} /Month
-                    </li>
-                    <li>
-                      <i
-                        className="fa-regular fa-calendar"
-                        style={{ padding: "5px 5px 5px 0px" }}
-                        aria-hidden="true"></i>
-                      {intern.time}
-                    </li>
-                  </ul>
-                  <div className={classes.linkVeiw}>
+                    </div>
+                  </div>
+                </Link>
+              </div>
+            </Carousel.Slide>
+          ))}
+          <Carousel.Slide className={classes.slide}>
+            <div className={classes.styleSlide}>
+              <Link className={classes.linkCard} to={URLS.internships}>
+                <div className={classes.moreInternships}>
+                  <div>
+                    <h2
+                      style={{
+                        fontSize: "25px",
+                        textAlign: "start",
+                        margin: "0px",
+                        color: "black",
+                      }}>
+                      Unlock your true potential
+                    </h2>
+                    <p
+                      style={{
+                        fontSize: "17px",
+                        textAlign: "start",
+                        marginTop: "0px",
+                        color: "rgb(0 0 0 / 83%)",
+                      }}>
+                      Explore more than 15,000+ internships
+                    </p>
+                  </div>
+
+                  <div className={classes.moreLink}>
                     <span
                       style={{
-                        margin: "0px 0px 8px",
                         color: "#008bdc",
+                        marginBottom: "21px",
                       }}>
-                      View details
+                      View internships
                     </span>
                     <i
                       className="fa-solid fa-chevron-right"
@@ -180,46 +223,7 @@ export default function LestInternship() {
                   </div>
                 </div>
               </Link>
-            </Carousel.Slide>
-          ))}
-          <Carousel.Slide className={classes.styleSlide}>
-            <Link className={classes.linkCard} to={URLS.internships}>
-              <div className={classes.moreInternships}>
-                <div>
-                  <h2
-                    style={{
-                      fontSize: "25px",
-                      textAlign: "start",
-                      margin: "0px",
-                      color: "black",
-                    }}>
-                    Unlock your true potential
-                  </h2>
-                  <p
-                    style={{
-                      fontSize: "17px",
-                      textAlign: "start",
-                      marginTop: "0px",
-                      color: "rgb(0 0 0 / 83%)",
-                    }}>
-                    Explore more than 15,000+ internships
-                  </p>
-                </div>
-
-                <div className={classes.moreLink}>
-                  <span
-                    style={{
-                      color: "#008bdc",
-                      marginBottom: "21px",
-                    }}>
-                    View internships
-                  </span>
-                  <i
-                    className="fa-solid fa-chevron-right"
-                    aria-hidden="true"></i>
-                </div>
-              </div>
-            </Link>
+            </div>
           </Carousel.Slide>
         </Carousel>
       )}

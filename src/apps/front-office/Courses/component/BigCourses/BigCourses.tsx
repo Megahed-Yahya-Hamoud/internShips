@@ -1,6 +1,7 @@
 import { Grid, Skeleton } from "@mantine/core";
 import { Link } from "@mongez/react-router";
 import { getBigCourses } from "apps/front-office/Courses/services/courses.service";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import { ErrorState } from "apps/front-office/design-system/components/StateFeedback/StateFeedback";
 import URLS from "apps/front-office/utils/urls";
 import { useAsyncResource } from "shared/hooks/useAsyncResource";
@@ -88,7 +89,7 @@ export default function BigCourses() {
                     style={{ textDecoration: "none" }}>
                     <div className={classes.container}>
                       <div>
-                        <img
+                        <SafeImage
                           src={item.img}
                           alt={item.title}
                           width={"100%"}

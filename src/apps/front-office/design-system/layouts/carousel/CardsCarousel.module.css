@@ -1,32 +1,22 @@
-
-.trending{
-    color:rgb(51,51,51);
-    font-size:30px;
-    font-weight:bold;
-    margin:10px 20px 30px 20px;
-    padding:10px 30px 0px 30px;
+.trending {
+  color: rgb(51, 51, 51);
+  font-size: 30px;
+  font-weight: bold;
+  margin: 10px 20px 30px 20px;
+  padding: 10px 30px 0px 30px;
 }
-.itemTrending{
-    width: 100%;
-    max-width: 450px;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto;
-    border-radius: 10px;
+.itemTrending {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
 }
-@media (max-width:900px){
-
-    .trending{
-        color:rgb(51,51,51);
-        font-size:23px;
-        font-weight:700;
-        margin:10px 20px 30px 20px;
-        padding:10px 0px 0px;
-    }
-
-    .itemTrending{
-        max-width: 380px;
-    }
+@media (max-width: 900px) {
+  .trending {
+    color: rgb(51, 51, 51);
+    font-size: 23px;
+    font-weight: 700;
+    margin: 10px 20px 30px 20px;
+    padding: 10px 0px 0px;
+  }
 }

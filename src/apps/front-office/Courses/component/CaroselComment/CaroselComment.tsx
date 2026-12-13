@@ -100,9 +100,8 @@ export default function CaroselComment() {
     <div className={classes.up}>
       <Carousel
         mt={20}
-        height={300}
         slideSize={{ base: "100%", sm: "50%", md: "33.333333%" }}
-        slideGap={{ base: 0, sm: "md" }}
+        slideGap={{ base: 12, sm: 16, md: 20 }}
         loop
         controlsOffset="xs"
         controlSize={40}

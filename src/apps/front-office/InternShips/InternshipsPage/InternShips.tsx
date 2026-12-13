@@ -2,6 +2,7 @@ import { Container, Grid } from "@mantine/core";
 import { Link } from "@mongez/react-router";
 import { getInternships } from "apps/front-office/InternShips/services/internships.service";
 import OpportunityFilter from "apps/front-office/design-system/components/OpportunityFilter/OpportunityFilter";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import {
   CardsSkeleton,
   EmptyState,
@@ -88,11 +89,12 @@ export default function InternShips() {
                       <p className={classes.title}>{item.title}</p>
                     </div>
                     <div>
-                      <img
+                      <SafeImage
                         src={item.img}
                         alt={item.title}
                         width={"50px"}
                         height={"50px"}
+                        style={{ objectFit: "contain", flexShrink: 0 }}
                         loading="lazy"
                       />
                     </div>

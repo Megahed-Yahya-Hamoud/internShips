@@ -2,6 +2,7 @@ import { Carousel } from "@mantine/carousel";
 import { Skeleton } from "@mantine/core";
 import { Link } from "@mongez/react-router";
 import { getBigCourses } from "apps/front-office/Courses/services/courses.service";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import { ErrorState } from "apps/front-office/design-system/components/StateFeedback/StateFeedback";
 import URLS from "apps/front-office/utils/urls";
 import { useAsyncResource } from "shared/hooks/useAsyncResource";
@@ -59,27 +60,23 @@ export default function LestBigCourses() {
 
       {!loading && !error && bigCourses && bigCourses.length > 0 && (
         <Carousel
-          height={500}
           controlsOffset="xs"
           controlSize={40}
           className={classes.carousel}
-          style={{ margin: "0px 20px", padding: "0px 0px" }}
           slideSize={{ base: "100%", sm: "50%", md: "33.333333%" }}
-          slideGap={{ base: 0, sm: "md" }}
+          slideGap={{ base: 12, sm: 16, md: 20 }}
           loop
           align="start">
           {bigCourses.map(item => (
-            <Carousel.Slide key={item.id} style={{ padding: "0px 20px" }}>
+            <Carousel.Slide key={item.id} className={classes.cardSlide}>
               <div className={classes.box}>
                 <Link
                   to={URLS.viewBigCourses(item)}
                   style={{ textDecoration: "none" }}>
-                  <img
+                  <SafeImage
                     src={item.img}
                     alt={item.title}
                     className={classes.img}
-                    width={"100%"}
-                    height={"35%"}
                     loading="lazy"
                   />
                   <div className={classes.description}>

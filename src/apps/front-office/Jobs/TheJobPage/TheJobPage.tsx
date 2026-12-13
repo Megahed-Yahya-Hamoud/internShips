@@ -3,6 +3,7 @@ import { notifications } from "@mantine/notifications";
 import { navigateTo } from "@mongez/react-router";
 import { getJobById } from "apps/front-office/Jobs/services/jobs.service";
 import { useAuth } from "apps/front-office/account/atoms/auth-atom";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import {
   DetailSkeleton,
   ErrorState,
@@ -82,7 +83,11 @@ export default function TheJobPage({ params }: any) {
             </Text>
           </div>
           <div>
-            <img src={job.img} alt={job.title} className={classes.image} />
+            <SafeImage
+              src={job.img}
+              alt={job.title}
+              className={classes.image}
+            />
           </div>
         </div>
         <div style={{ marginTop: "-10px" }}>

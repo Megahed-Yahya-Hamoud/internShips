@@ -2,6 +2,7 @@ import { Carousel } from "@mantine/carousel";
 import "@mantine/carousel/styles.css";
 import { Skeleton } from "@mantine/core";
 import { Link } from "@mongez/react-router";
+import SafeImage from "apps/front-office/design-system/components/SafeImage/SafeImage";
 import { ErrorState } from "apps/front-office/design-system/components/StateFeedback/StateFeedback";
 import { getTrending } from "apps/front-office/home/services/home-service";
 import { useAsyncResource } from "shared/hooks/useAsyncResource";
@@ -43,10 +44,9 @@ export function CardsCarousel() {
 
       {!loading && !error && trending && trending.length > 0 && (
         <Carousel
-          height={300}
           style={{ margin: "10px" }}
           slideSize={{ base: "100%", sm: "50%", md: "33.333333%" }}
-          slideGap={{ base: 10, sm: "md", md: "sm" }}
+          slideGap={{ base: 12, sm: 16, md: 20 }}
           loop
           dragFree
           align="start"
@@ -54,7 +54,7 @@ export function CardsCarousel() {
           {trending.map(item => (
             <Carousel.Slide key={item.id}>
               <Link to={item.link}>
-                <img
+                <SafeImage
                   src={item.img}
                   alt={`Trending highlight ${item.id}`}
                   className={classes.itemTrending}
